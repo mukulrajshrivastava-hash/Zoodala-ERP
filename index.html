@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="manifest.json">
+<title>Zoodala Foods — Enterprise ERP v2.1</title>
+<style>
+  :root {
+    --sidebar-bg: #0f172a;
+    --sidebar-hover: #1e293b;
+    --orange-start: #f59e0b;
+    --orange-end: #ea580c;
+    --primary: #0f294a;
+    --accent: #1d63dc;
+    --accent-light: #eef4ff;
+    --success: #0d8a53;
+    --success-bg: #eaf8f1;
+    --warning: #b45309;
+    --warning-bg: #fef3c7;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --border: #cbd5e1;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.45; display: flex; min-height: 100vh; overflow-x: hidden; }
+
+  .sidebar {
+    width: 268px;
+    background: var(--sidebar-bg);
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    z-index: 200;
+    transition: transform 0.28s ease;
+    border-right: 1px solid #1e293b;
+  }
+  .sidebar-brand {
+    padding: 18px 16px;
+    border-bottom: 1px solid #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sidebar-brand h2 { font-size: 1.12rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; }
+  .sidebar-brand span { font-size: 0.72rem; color: #94a3b8; display: block; margin-top: 2px; }
+  .close-sidebar-btn { display: none; background: none; border: none; color: #94a3b8; font-size: 1.4rem; cursor: pointer; }
+
+  .nav-list { padding: 10px 12px 28px; flex: 1; }
+  .nav-group-label {
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: #94a3b8;
+    padding: 14px 10px 6px;
+    letter-spacing: 0.3px;
+  }
+  .nav-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 14px;
+    margin-bottom: 4px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s ease;
+  }
+  .nav-item:hover { background: var(--sidebar-hover); color: #fff; }
+  .nav-item.active {
+    background: linear-gradient(90deg, var(--orange-start), var(--orange-end));
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(234, 88, 12, 0.38);
+  }
+  .nav-icon { font-size: 1.05rem; width: 22px; text-align: center; flex-shrink: 0; }
+
+  .main-wrap { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .topbar {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .top-left { display: flex; align-items: center; gap: 12px; }
+  .menu-toggle {
+    display: none;
+    background: var(--sidebar-bg);
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .page-heading h1 { font-size: 1.08rem; font-weight: 800; color: var(--primary); }
+  .page-heading span { font-size: 0.74rem; color: var(--muted); display: block; }
+  .top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  .btn {
+    border: none; padding: 8px 13px; border-radius: 7px; font-size: 0.82rem;
+    font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn-outline { background: #f8fafc; color: var(--primary); border: 1px solid var(--border); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-orange { background: linear-gradient(90deg, var(--orange-start), var(--orange-end)); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; }
+
+  .gst-toggle-wrap {
+    display: inline-flex;
+    background: #e2e8f0;
+    padding: 3px;
+    border-radius: 8px;
+    gap: 2px;
+  }
+  .gst-toggle-btn {
+    border: none;
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: transparent;
+    color: var(--muted);
+    transition: 0.2s;
+  }
+  .gst-toggle-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+  }
+
+  .content { padding: 18px; max-width: 1260px; width: 100%; margin: 0 auto; }
+
+  .card {
+    background: var(--card); border-radius: 10px; border: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03); margin-bottom: 16px; overflow: hidden;
+  }
+  .card-header {
+    background: #f8fafc; padding: 11px 15px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .card-header h2 { font-size: 0.95rem; color: var(--primary); font-weight: 700; }
+  .card-body { padding: 15px; }
+
+  .badge {
+    font-size: 0.72rem; padding: 3px 8px; border-radius: 12px; font-weight: 700;
+    background: var(--accent-light); color: var(--accent);
+  }
+  .badge-ok { background: var(--success-bg); color: var(--success); }
+  .badge-low { background: var(--danger-bg); color: var(--danger); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 900px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } .grid-2 { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+
+  .field label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .field input, .field select {
+    width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 7px;
+    font-size: 0.9rem; font-weight: 600; color: var(--text); background: #fff;
+  }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--orange-end); box-shadow: 0 0 0 3px rgba(234,88,12,0.12); }
+  .rate-hint { font-size: 0.71rem; color: var(--accent); font-weight: 600; margin-top: 2px; display: block; }
+
+  .kpi-box { padding: 13px; border-radius: 9px; border: 1px solid var(--border); background: #f8fafc; }
+  .kpi-box.green { background: var(--success-bg); border-color: #86efac; }
+  .kpi-box.orange { background: #fff7ed; border-color: #fed7aa; }
+  .kpi-box.blue { background: var(--accent-light); border-color: #bfdbfe; }
+  .kpi-title { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 1.25rem; font-weight: 800; color: var(--primary); margin-top: 3px; }
+  .kpi-box.green .kpi-val { color: var(--success); }
+  .kpi-box.orange .kpi-val { color: #c2410c; }
+  .kpi-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th { background: #f8fafc; text-align: left; padding: 9px 10px; color: var(--muted); font-weight: 700; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 8px 10px; border-bottom: 1px solid #f1f5f9; }
+  td input { width: 82px; padding: 5px 7px; border: 1px solid var(--border); border-radius: 5px; font-weight: 600; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.total-row td { background: #f8fafc; font-weight: 800; border-top: 2px solid var(--border); border-bottom: 2px solid var(--border); color: var(--primary); }
+
+  .ledger-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed #e2e8f0; font-size: 0.88rem; }
+  .ledger-row.total { font-weight: 800; font-size: 0.96rem; border-top: 2px solid var(--border); border-bottom: 2px solid var(--border); padding: 9px 0; margin: 6px 0; color: var(--primary); }
+  .pos { color: var(--success); font-weight: 700; }
+  .neg { color: var(--danger); font-weight: 700; }
+
+  .invoice-paper { background: #fff; border: 1px solid #94a3b8; padding: 20px; border-radius: 6px; color: #0f172a; }
+  .inv-top { display: flex; justify-content: space-between; border-bottom: 2px solid #0f294a; padding-bottom: 10px; margin-bottom: 12px; }
+  .inv-box-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .inv-box { border: 1px solid #cbd5e1; padding: 9px; border-radius: 4px; font-size: 0.8rem; }
+  .inv-table th { background: #0f294a; color: #fff; }
+  .inv-table td, .inv-table th { border: 1px solid #cbd5e1; padding: 6px 8px; }
+
+  .print-sheet-header { display: none; }
+  .hidden { display: none !important; }
+  .overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 150; }
+  .overlay.show { display: block; }
+
+  @media (max-width: 820px) {
+    .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .close-sidebar-btn, .menu-toggle { display: inline-flex; }
+  }
+
+  @media print {
+    body * { visibility: hidden; }
+    body.print-expense-mode #printable-expense-sheet,
+    body.print-expense-mode #printable-expense-sheet * { visibility: visible; }
+    body.print-expense-mode #printable-expense-sheet { position: absolute; left: 0; top: 0; width: 100%; border: none; box-shadow: none; }
+    body.print-expense-mode .print-sheet-header { display: flex !important; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0f294a; padding-bottom: 10px; margin-bottom: 14px; }
+    body.print-expense-mode .no-print { display: none !important; }
+    body:not(.print-expense-mode) #printable-invoice,
+    body:not(.print-expense-mode) #printable-invoice * { visibility: visible; }
+    body:not(.print-expense-mode) #printable-invoice { position: absolute; left: 0; top: 0; width: 100%; border: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="sidebarOverlay" class="overlay" onclick="toggleSidebar(false)"></div>
+
+<aside id="appSidebar" class="sidebar">
+  <div class="sidebar-brand">
+    <div>
+      <h2>🍜 Zoodala ERP</h2>
+      <span>Manufacturing, BI & Automation Suite</span>
+    </div>
+    <button class="close-sidebar-btn" onclick="toggleSidebar(false)">✕</button>
+  </div>
+
+  <div class="nav-list">
+    <div class="nav-group-label">मुख्य</div>
+    <button class="nav-item active" onclick="openSection('sec-dashboard', 'डैशबोर्ड (Overview)', this)"><span class="nav-icon">🏠</span> डैशबोर्ड (Overview)</button>
+    <div class="nav-group-label">कॉस्टिंग और रेसिपी</div>
+    <button class="nav-item" onclick="openSection('sec-batch', '1. बैच सेटिंग (Maida → Packets)', this)"><span class="nav-icon">⚙️</span> 1. बैच सेटिंग</button>
+    <button class="nav-item" onclick="openSection('sec-pkt-indent', '2. पैकेट से मटेरियल व खर्च', this)"><span class="nav-icon">🧮</span> 2. पैकेट से मटेरियल खर्च</button>
+    <button class="nav-item" onclick="openSection('sec-raw', '3. रॉ मटेरियल कॉस्ट व रेसिपी', this)"><span class="nav-icon">🌾</span> 3. रॉ मटेरियल कॉस्ट</button>
+    <button class="nav-item" onclick="openSection('sec-proc', '4. प्रोसेसिंग व पैकिंग', this)"><span class="nav-icon">🔥</span> 4. प्रोसेसिंग व पैकिंग</button>
+    <button class="nav-item" onclick="openSection('sec-price', '5. बिक्री मूल्य व GST', this)"><span class="nav-icon">💰</span> 5. बिक्री मूल्य व GST</button>
+    <div class="nav-group-label">रिपोर्ट्स</div>
+    <button class="nav-item" onclick="openSection('sec-profit', '6. प्रॉफिट व GST रिपोर्ट', this)"><span class="nav-icon">📊</span> 6. प्रॉफिट व GST रिपोर्ट</button>
+    <button class="nav-item" onclick="openSection('sec-channel', '7. चैनल मार्जिन (Distributor & Retailer)', this)"><span class="nav-icon">🤝</span> 7. चैनल मार्जिन</button>
+    <button class="nav-item" onclick="openSection('sec-monthly', '8. मासिक प्रोजेक्शन (Monthly P&L)', this)"><span class="nav-icon">📅</span> 8. मासिक प्रोजेक्शन</button>
+    <div class="nav-group-label">दैनिक ऑपरेशंस</div>
+    <button class="nav-item" onclick="openSection('sec-stock', '9. इन्वेंटरी / स्टॉक', this)"><span class="nav-icon">📦</span> 9. इन्वेंटरी / स्टॉक</button>
+    <button class="nav-item" onclick="openSection('sec-prod-reg', '10. प्रोडक्शन रजिस्टर', this)"><span class="nav-icon">🏭</span> 10. प्रोडक्शन रजिस्टर</button>
+    <button class="nav-item" onclick="openSection('sec-sales-reg', '11. सेल्स रजिस्टर व Tax Invoice', this)"><span class="nav-icon">🧾</span> 11. सेल्स रजिस्टर</button>
+    <div class="nav-group-label">अकाउंट्स</div>
+    <button class="nav-item" onclick="openSection('sec-ledger', '12. लेजर व बैकअप', this)"><span class="nav-icon">📚</span> 12. लेजर व बैकअप</button>
+    <div class="nav-group-label">Zoodala ERP v2.1 — Integrated Operations</div>
+    <button class="nav-item" onclick="openSection('sec-advanced-cost','Phase 1 • Advanced Costing',this)"><span class="nav-icon">🧮</span> Phase 1 • Advanced Costing</button>
+    <button class="nav-item" onclick="openSection('sec-advanced-inv','Phase 2 • Purchase & Inventory',this)"><span class="nav-icon">📦</span> Phase 2 • Purchase & Inventory</button>
+    <button class="nav-item" onclick="openSection('sec-advanced-prod','Phase 3 • Production Control',this)"><span class="nav-icon">🏭</span> Phase 3 • Production Control</button>
+    <button class="nav-item" onclick="openSection('sec-advanced-sales','Phase 4 • Sales & Receipts',this)"><span class="nav-icon">🧾</span> Phase 4 • Sales & Receipts</button>
+    <button class="nav-item" onclick="openSection('sec-advanced-accounts','Phase 5 • Accounts',this)"><span class="nav-icon">📚</span> Phase 5 • Accounts</button>
+    <button class="nav-item" onclick="openSection('sec-advanced-gst','Phase 6 • GST Reports',this)"><span class="nav-icon">📊</span> Phase 6 • GST Reports</button>
+    <button class="nav-item" onclick="openSection('sec-advanced-admin','Phase 7 • Cloud & Security',this)"><span class="nav-icon">🔐</span> Phase 7 • Backup & Security</button>
+    <div class="nav-group-label">Zoodala ERP v2.2 — Business Intelligence</div>
+    <button class="nav-item" onclick="openSection('sec-bi','v2.2 • Business Intelligence & Automation',this);renderBI()"><span class="nav-icon">📈</span> Business Intelligence</button>
+  </div>
+</aside>
+
+<div class="main-wrap">
+  <header class="topbar">
+    <div class="top-left">
+      <button class="menu-toggle" onclick="toggleSidebar(true)">☰ मेनू</button>
+      <div class="page-heading">
+        <h1 id="currentSectionTitle">डैशबोर्ड (Overview)</h1>
+        <span>Zoodala Instant Noodles • Integrated Manufacturing ERP v2.2</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="gst-toggle-wrap">
+        <button id="btnGstWith" class="gst-toggle-btn active" onclick="setRateGstMode('with')">With GST रेट</button>
+        <button id="btnGstEx" class="gst-toggle-btn" onclick="setRateGstMode('ex')">Without GST रेट</button>
+      </div>
+      <select id="skuPreset" class="btn btn-outline" onchange="loadPreset()">
+        <option value="mrp5">SKU: ₹5 Pack (20g+4g | 120/Box)</option>
+        <option value="mrp10">SKU: ₹10 Pack (45g+7g | 60/Box)</option>
+        <option value="mrp20">SKU: ₹20 Pack (95g+12g | 30/Box)</option>
+      </select>
+      <button class="btn btn-success" onclick="saveAll()">💾 Save</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- DASHBOARD -->
+    <section id="sec-dashboard" class="erp-section">
+      <div class="card"><div class="card-header"><h2>🔗 Integrated Operations — v2.1</h2><span class="badge badge-ok">Purchase → Production → Sales</span></div><div class="card-body grid-4"><div class="kpi-box"><div class="kpi-title">Purchase Entries</div><div class="kpi-val" id="flow_purchases">0</div></div><div class="kpi-box blue"><div class="kpi-title">Production Batches</div><div class="kpi-val" id="flow_batches">0</div></div><div class="kpi-box green"><div class="kpi-title">Sales Invoices</div><div class="kpi-val" id="flow_sales">0</div></div><div class="kpi-box orange"><div class="kpi-title">Finished Stock (Packets)</div><div class="kpi-val" id="flow_fg">0</div></div></div></div>
+      <div class="grid-4" style="margin-bottom:16px;">
+        <div class="kpi-box"><div class="kpi-title">1 पाउच शुद्ध लागत (Ex-GST)</div><div class="kpi-val" id="d_unit_cost">₹0.000</div><div class="kpi-sub" id="d_sku_info">₹5 MRP (20g Cake + 4g Masala)</div></div>
+        <div class="kpi-box green"><div class="kpi-title">1 पाउच / 1 बॉक्स शुद्ध मुनाफा</div><div class="kpi-val" id="d_unit_profit">₹0.000</div><div class="kpi-sub" id="d_box_profit">प्रति बॉक्स (120 pcs): ₹0.00</div></div>
+        <div class="kpi-box orange"><div class="kpi-title">100 kg मैदा बैच आउटपुट</div><div class="kpi-val" id="d_batch_pkts">0 Packets</div><div class="kpi-sub" id="d_batch_profit">बैच मुनाफा: ₹0.00</div></div>
+        <div class="kpi-box blue"><div class="kpi-title">ऑर्डर नेट GST देयता (Challan)</div><div class="kpi-val" id="d_ord_gst">₹0.00</div><div class="kpi-sub" id="d_ord_profit">ऑर्डर मुनाफा: ₹0.00</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2>क्विक बैच कैलकुलेटर (Maida → Packets)</h2><span class="badge">Live Sync</span></div>
+          <div class="card-body">
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div class="field"><label>मैदा वजन डालें (kg)</label><input type="number" id="dash_maida_quick" value="100" oninput="syncMaidaInput(this.value)"></div>
+              <div class="field"><label>ऑर्डर क्वांटिटी (पाउच)</label><input type="number" id="dash_ord_quick" value="120" oninput="syncOrderQty(this.value)"></div>
+            </div>
+            <div class="ledger-row"><span>तैयार नूडल केक वजन:</span><strong id="d_cake_kg">0.00 kg</strong></div>
+            <div class="ledger-row"><span>कुल पैकेट बनेंगे:</span><strong class="pos" id="d_pkts_res">0 Packets</strong></div>
+            <div class="ledger-row"><span>कुल मास्टर बॉक्स:</span><strong id="d_boxes_res">0.00 Boxes</strong></div>
+            <div class="ledger-row total"><span>इस बैच से शुद्ध मुनाफा:</span><span class="pos" id="d_batch_prof_res">₹0.00</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>प्रति पाउच कॉस्ट व टैक्स सारांश</h2><span class="badge badge-ok" id="d_margin_badge">Margin: 0%</span></div>
+          <div class="card-body">
+            <div class="ledger-row"><span>नूडल + मसाला लागत (Ex-GST):</span><strong id="d_rm_cost">₹0.000</strong></div>
+            <div class="ledger-row"><span>पैकिंग + यूटिलिटी व लेबर (Per Pic):</span><strong id="d_pk_cost">₹0.000</strong></div>
+            <div class="ledger-row"><span>डिस्ट्रीब्यूटर बिलिंग (Ex-GST / With GST):</span><strong id="d_bill_pair">₹0.000 / ₹0.000</strong></div>
+            <div class="ledger-row"><span>खरीद पर ITC / आउटपुट टैक्स:</span><strong id="d_tax_pair">₹0.000 / ₹0.000</strong></div>
+            <div class="ledger-row total"><span>सरकार को नेट GST (प्रति पाउच):</span><strong id="d_net_gst_unit">₹0.000</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. BATCH SETTING -->
+    <section id="sec-batch" class="erp-section hidden">
+      <div class="card">
+        <div class="card-header"><h2>⚙️ 1. मैदा बैच सेटिंग (Maida Batch Yield Calculator)</h2><button class="btn btn-orange" onclick="recordBatchToRegister()">➕ प्रोडक्शन रजिस्टर में दर्ज करें</button></div>
+        <div class="card-body">
+          <div class="grid-4" style="margin-bottom:16px;">
+            <div class="field"><label>मैदा की मात्रा (kg)</label><input type="number" id="bs_maida_kg" value="100" oninput="syncMaidaInput(this.value)"></div>
+            <div class="field"><label>नूडल केक वजन (Gram)</label><input type="number" step="0.5" id="bs_cake_g" value="20" oninput="syncCakeWt(this.value)"></div>
+            <div class="field"><label>मसाला वजन (Gram)</label><input type="number" step="0.5" id="bs_masala_g" value="4" oninput="syncMasalaWt(this.value)"></div>
+            <div class="field"><label>प्रोसेसिंग वेस्टेज (%)</label><input type="number" step="0.1" id="bs_waste_pct" value="0" oninput="syncWastePct(this.value)"></div>
+          </div>
+          <div class="grid-4" style="margin-bottom:16px;">
+            <div class="kpi-box blue"><div class="kpi-title">कुल तैयार नूडल केक</div><div class="kpi-val" id="bs_total_cake_kg">0.00 kg</div></div>
+            <div class="kpi-box green"><div class="kpi-title">कुल पैकेट बनेंगे</div><div class="kpi-val" id="bs_total_packets">0 Packets</div><div class="kpi-sub" id="bs_total_boxes">0.00 Boxes</div></div>
+            <div class="kpi-box"><div class="kpi-title">कुल बैच लागत (Ex-GST)</div><div class="kpi-val" id="bs_batch_cost">₹0.00</div><div class="kpi-sub" id="bs_batch_itc">ITC: ₹0.00</div></div>
+            <div class="kpi-box green"><div class="kpi-title">बैच शुद्ध मुनाफा</div><div class="kpi-val" id="bs_batch_profit">₹0.00</div><div class="kpi-sub" id="bs_batch_gst">Net GST: ₹0.00</div></div>
+          </div>
+          <div class="grid-2">
+            <div class="card" style="margin:0;"><div class="card-header"><h2>इस बैच के लिए जरूरी सामग्री (Indent)</h2></div><div class="card-body table-wrap"><table><thead><tr><th>सामग्री</th><th class="num">मात्रा</th><th class="num">लागत (Ex-GST)</th><th class="num">ITC</th></tr></thead><tbody id="bs_material_table"></tbody></table></div></div>
+            <div class="card" style="margin:0;"><div class="card-header"><h2>इसी मैदा बैच से सभी पैक साइज आउटपुट</h2></div><div class="card-body table-wrap"><table><thead><tr><th>पैक साइज</th><th class="num">कुल पैकेट</th><th class="num">मास्टर बॉक्स</th><th class="num">कुल MRP वैल्यू</th></tr></thead><tbody id="bs_sku_compare"></tbody></table></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PACKETS TO RAW MATERIAL -->
+    <section id="sec-pkt-indent" class="erp-section hidden">
+      <div class="card" id="printable-expense-sheet">
+        <div class="card-header">
+          <h2>🧮 2. पैकेट संख्या से रॉ मटेरियल वजन व कुल खर्च कैलकुलेटर</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;" class="no-print">
+            <span class="badge" id="pi_mode_badge">Rate Mode: With GST</span>
+            <button class="btn btn-outline" onclick="exportExpenseCSV()">📊 Export CSV</button>
+            <button class="btn btn-accent" onclick="printExpenseSheet()">🖨️ Print / Save PDF</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="print-sheet-header">
+            <div><strong style="font-size:1.2rem; color:#0f294a;" id="ps_firm_name">ZOODALA FOODS PVT. LTD.</strong><div style="font-size:0.8rem; color:#475569;">Production Material Indent & Costing Sheet</div></div>
+            <div style="text-align:right; font-size:0.8rem;"><div><strong>Target Output:</strong> <span id="ps_target_info">1,000 Packets</span></div><div><strong>Date:</strong> <span id="ps_print_date"></span></div></div>
+          </div>
+          <div class="grid-3 no-print" style="margin-bottom:16px;">
+            <div class="field"><label>कितने पैकेट बनाने हैं? (Target Packets)</label><input type="number" step="1" id="pi_target_pkts" value="1000" style="border:2px solid var(--orange-end); background:#fff7ed; font-size:1.05rem;" oninput="calculate()"></div>
+            <div class="field"><label>पैकेट टाइप चुनें (Pack Size)</label><select id="pi_pack_type" onchange="applyIndentPackPreset()"><option value="mrp5" selected>₹5 वाला पैकेट (20g Cake + 4g Masala)</option><option value="mrp10">₹10 वाला पैकेट (45g Cake + 7g Masala)</option><option value="mrp20">₹20 वाला पैकेट (95g Cake + 12g Masala)</option><option value="custom">कस्टम वजन (Current Settings)</option></select></div>
+            <div class="field"><label>वेस्टेज शामिल करें (%)</label><input type="number" step="0.1" id="pi_waste_display" value="0" readonly style="background:#f8fafc;"></div>
+          </div>
+          <div class="grid-4" style="margin-bottom:16px;">
+            <div class="kpi-box blue"><div class="kpi-title">कुल नूडल केक वजन</div><div class="kpi-val" id="pi_kpi_noodle_kg">0.00 kg</div><div class="kpi-sub" id="pi_kpi_boxes">0.00 Master Boxes</div></div>
+            <div class="kpi-box"><div class="kpi-title">कुल खर्च (Ex-GST शुद्ध लागत)</div><div class="kpi-val" id="pi_kpi_ex_cost">₹0.00</div><div class="kpi-sub">कच्चा माल + पैकिंग + बिजली/लेबर</div></div>
+            <div class="kpi-box orange"><div class="kpi-title">कुल खरीदारी खर्च (With GST)</div><div class="kpi-val" id="pi_kpi_gross_cost">₹0.00</div><div class="kpi-sub" id="pi_kpi_itc">जिसमें ITC वापस मिलेगा: ₹0.00</div></div>
+            <div class="kpi-box green"><div class="kpi-title">अनुमानित बिक्री व मुनाफा</div><div class="kpi-val" id="pi_kpi_profit">₹0.00</div><div class="kpi-sub" id="pi_kpi_mrp">कुल MRP वैल्यू: ₹0</div></div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header"><h2>📋 <span id="lbl_pi_pkts">1,000</span> पैकेट बनाने के लिए सभी सामग्री का वजन, रेट और कुल खर्च</h2><span class="badge badge-ok">Per-Pic Utility & Labor Applied</span></div>
+            <div class="card-body table-wrap"><table><thead><tr><th>क्र.</th><th>रॉ मटेरियल / खर्च का नाम</th><th class="num">जरूरी वजन / मात्रा</th><th class="num">रेट (Ex / With GST)</th><th class="num">शुद्ध खर्च (Ex-GST ₹)</th><th class="num">GST / ITC (₹)</th><th class="num">कुल खर्च (With GST ₹)</th></tr></thead><tbody id="pi_full_table"></tbody></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RAW MATERIAL COST -->
+    <section id="sec-raw" class="erp-section hidden">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2 id="raw_card_title">🌾 3. कच्चा माल रेट (₹/kg — With GST)</h2><div class="gst-toggle-wrap"><button id="btnGstWith2" class="gst-toggle-btn active" onclick="setRateGstMode('with')">With GST</button><button id="btnGstEx2" class="gst-toggle-btn" onclick="setRateGstMode('ex')">Without GST</button></div></div>
+          <div class="card-body grid-2">
+            <div class="field"><label>मैदा (5% GST)</label><input type="number" step="0.01" id="rm_maida" value="33.60" oninput="calculate()"><span class="rate-hint" id="hint_rm_maida"></span></div>
+            <div class="field"><label>पामोलीन तेल (5% GST)</label><input type="number" step="0.01" id="rm_oil" value="110.25" oninput="calculate()"><span class="rate-hint" id="hint_rm_oil"></span></div>
+            <div class="field"><label>नमक (0% GST)</label><input type="number" step="0.01" id="rm_salt" value="8.00" oninput="calculate()"><span class="rate-hint" id="hint_rm_salt"></span></div>
+            <div class="field"><label>सोडियम कार्बोनेट (18% GST)</label><input type="number" step="0.01" id="rm_soda" value="47.20" oninput="calculate()"><span class="rate-hint" id="hint_rm_soda"></span></div>
+            <div class="field"><label>पोटेशियम कार्बोनेट (18% GST)</label><input type="number" step="0.01" id="rm_potash" value="165.20" oninput="calculate()"><span class="rate-hint" id="hint_rm_potash"></span></div>
+            <div class="field"><label>STPP (18% GST)</label><input type="number" step="0.01" id="rm_stpp" value="212.40" oninput="calculate()"><span class="rate-hint" id="hint_rm_stpp"></span></div>
+            <div class="field"><label>गुआर गम (5% GST)</label><input type="number" step="0.01" id="rm_guar" value="136.50" oninput="calculate()"><span class="rate-hint" id="hint_rm_guar"></span></div>
+            <div class="field"><label>TBHQ एंटीऑक्सीडेंट (18% GST)</label><input type="number" step="0.01" id="rm_tbhq" value="944.00" oninput="calculate()"><span class="rate-hint" id="hint_rm_tbhq"></span></div>
+          </div>
+        </div>
+        <div class="card"><div class="card-header"><h2>🧪 100 kg बैच रेसिपी अनुपात (BOM %)</h2><span class="badge" id="bom_total_badge">100.00 kg</span></div><div class="card-body table-wrap"><table><thead><tr><th>सामग्री</th><th>GST</th><th>मात्रा (kg)</th><th class="num">Base ₹/kg</th><th class="num">बैच ITC</th></tr></thead><tbody id="bom_table_body"></tbody></table></div></div>
+      </div>
+    </section>
+
+    <!-- 4. PROCESSING & PACKING -->
+    <section id="sec-proc" class="erp-section hidden">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2 id="pack_card_title">📦 मसाला व पैकेजिंग मटेरियल (With GST)</h2><span class="badge" id="pack_mode_badge">With GST Mode</span></div>
+          <div class="card-body grid-2">
+            <div class="field"><label>मसाला भाव ₹/kg (5% GST)</label><input type="number" step="0.01" id="pk_masala_rate" value="147.00" oninput="calculate()"><span class="rate-hint" id="hint_pk_masala"></span></div>
+            <div class="field"><label>प्रति पैकेट मसाला वजन (Gram)</label><input type="number" step="0.1" id="pk_masala_wt" value="4" oninput="syncMasalaWt(this.value)"></div>
+            <div class="field"><label>इनर फॉइल ₹/kg (18% GST)</label><input type="number" step="0.01" id="pk_foil_rate" value="354.00" oninput="calculate()"><span class="rate-hint" id="hint_pk_foil"></span></div>
+            <div class="field"><label>1 kg में इनर पाउच संख्या</label><input type="number" step="1" id="pk_foil_cnt" value="2000" oninput="calculate()"></div>
+            <div class="field"><label>आउटर रैपर ₹/kg (18% GST)</label><input type="number" step="0.01" id="pk_wrap_rate" value="236.00" oninput="calculate()"><span class="rate-hint" id="hint_pk_wrap"></span></div>
+            <div class="field"><label>1 kg में आउटर रैपर संख्या</label><input type="number" step="1" id="pk_wrap_cnt" value="500" oninput="calculate()"></div>
+            <div class="field"><label>1 मास्टर बॉक्स रेट ₹ (18% GST)</label><input type="number" step="0.01" id="pk_box_rate" value="21.24" oninput="calculate()"><span class="rate-hint" id="hint_pk_box"></span></div>
+            <div class="field"><label>1 बॉक्स में पैकेट संख्या</label><input type="number" step="1" id="pk_box_cnt" value="120" oninput="calculate()"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>🔥 प्रोसेसिंग, यूटिलिटी व लेबर खर्च (Per Pic)</h2><span class="badge badge-ok">Per Piece Calculation</span></div>
+          <div class="card-body grid-2">
+            <div class="field"><label>बिजली, स्टीम, फ्यूल (₹ / Per Pic)</label><input type="number" step="0.01" id="mfg_util_pic" value="0.22" style="border-color:var(--orange-end);" oninput="calculate()"></div>
+            <div class="field"><label>लेबर व फैक्ट्री ओवरहेड्स (₹ / Per Pic)</label><input type="number" step="0.01" id="mfg_labor_pic" value="0.18" style="border-color:var(--orange-end);" oninput="calculate()"></div>
+            <div class="field"><label>नूडल केक वजन (Gram)</label><input type="number" step="0.5" id="sku_cake_wt" value="20" oninput="syncCakeWt(this.value)"></div>
+            <div class="field"><label>प्रोडक्शन वेस्टेज (%)</label><input type="number" step="0.1" id="mfg_waste" value="0" oninput="syncWastePct(this.value)"></div>
+          </div>
+          <div class="card-body" style="border-top:1px solid var(--border); background:#f8fafc;">
+            <div class="ledger-row"><span>नूडल हिस्सा लागत (Ex-GST):</span><strong id="p3_noodle">₹0.000</strong></div>
+            <div class="ledger-row"><span>मसाला लागत (Ex-GST):</span><strong id="p3_masala">₹0.000</strong></div>
+            <div class="ledger-row"><span>पन्नी व बॉक्स पैकिंग लागत (Ex-GST):</span><strong id="p3_pack">₹0.000</strong></div>
+            <div class="ledger-row"><span>यूटिलिटी व लेबर लागत (Per Pic):</span><strong id="p3_mfg">₹0.000</strong></div>
+            <div class="ledger-row total"><span>कुल 1 पाउच शुद्ध लागत (Ex-GST):</span><span id="p3_total">₹0.000</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SELLING PRICE & GST -->
+    <section id="sec-price" class="erp-section hidden">
+      <div class="grid-2">
+        <div class="card"><div class="card-header"><h2>💰 5. बिक्री मूल्य व GST सेटिंग</h2></div><div class="card-body grid-2">
+          <div class="field"><label>पैकेट MRP (₹)</label><input type="number" step="0.5" id="sku_mrp" value="5" oninput="calculate()"></div>
+          <div class="field"><label>आउटपुट GST स्लैब (%)</label><select id="out_gst_rate" onchange="calculate()"><option value="5">5% GST (HSN 1902 Current)</option><option value="12" selected>12% GST</option><option value="18">18% GST</option></select></div>
+          <div class="field"><label>डिस्ट्रीब्यूटर बिलिंग रेट (With GST ₹)</label><input type="number" step="0.01" id="bill_dist_rate" value="3.14" oninput="calculate()"></div>
+          <div class="field"><label>रिटेलर लैंडिंग रेट (With GST ₹)</label><input type="number" step="0.01" id="bill_ret_rate" value="3.80" oninput="calculate()"></div>
+          <div class="field" style="grid-column: span 2;"><label>ऑर्डर क्वांटिटी (कुल पाउच — जैसे 1 Box = 120)</label><input type="number" step="1" id="order_qty" value="120" oninput="syncOrderQty(this.value)"></div>
+        </div></div>
+        <div class="card"><div class="card-header"><h2>1 पाउच का बिलिंग व GST ब्रेकअप</h2></div><div class="card-body">
+          <div class="ledger-row"><span>डिस्ट्रीब्यूटर इनवॉइस (With GST):</span><strong id="u_inv">₹0.000</strong></div>
+          <div class="ledger-row"><span>आपकी असली बिलिंग (Ex-GST):</span><strong id="u_base">₹0.000</strong></div>
+          <div class="ledger-row"><span>डिस्ट्रीब्यूटर से लिया टैक्स (Output):</span><span class="pos" id="u_out_tax">+₹0.000</span></div>
+          <div class="ledger-row"><span>1 पाउच पर ITC (खरीद पर जमा):</span><span class="neg" id="u_itc">-₹0.000</span></div>
+          <div class="ledger-row"><span>1 पाउच पर नेट GST (सरकार को):</span><strong id="u_net_gst">₹0.000</strong></div>
+          <div class="ledger-row total"><span>1 पाउच का शुद्ध मुनाफा:</span><span class="pos" id="u_profit">₹0.000</span></div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- 6. PROFIT & GST REPORT -->
+    <section id="sec-profit" class="erp-section hidden">
+      <div class="card"><div class="card-header"><h2>📊 6. पूरे ऑर्डर (<span id="lbl_ord_qty">120</span> पाउच) की प्रॉफिट व GST रिपोर्ट</h2><span class="badge" id="lbl_box_eq">1.00 Box</span></div><div class="card-body">
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="kpi-box"><div class="kpi-title">कुल इनवॉइस (GST सहित)</div><div class="kpi-val" id="o_inv_kpi">₹0.00</div></div>
+          <div class="kpi-box blue"><div class="kpi-title">असली बिलिंग (Ex-GST)</div><div class="kpi-val" id="o_base_kpi">₹0.00</div></div>
+          <div class="kpi-box orange"><div class="kpi-title">नेट GST चालान (सरकार को)</div><div class="kpi-val" id="o_gst_kpi">₹0.00</div></div>
+          <div class="kpi-box green"><div class="kpi-title">पूरे ऑर्डर का शुद्ध मुनाफा</div><div class="kpi-val" id="o_prof_kpi">₹0.00</div></div>
+        </div>
+        <div class="ledger-row"><span>कुल उत्पादन लागत (Ex-GST):</span><strong id="o_tot_cost">₹0.00</strong></div>
+        <div class="ledger-row"><span>डिस्ट्रीब्यूटर से लिया कुल Output Tax:</span><span class="pos" id="o_out_tax">+₹0.00</span></div>
+        <div class="ledger-row"><span>कच्चा माल व पैकिंग पर कुल ITC:</span><span class="neg" id="o_itc">-₹0.00</span></div>
+        <div class="ledger-row"><span>कुल नेट GST (Output - ITC):</span><strong id="o_net_gst">₹0.00</strong></div>
+        <div class="ledger-row total"><span>शुद्ध मुनाफा (Net Profit):</span><span class="pos" id="o_profit">₹0.00</span></div>
+      </div></div>
+    </section>
+
+    <!-- 7. CHANNEL MARGIN -->
+    <section id="sec-channel" class="erp-section hidden">
+      <div class="card"><div class="card-header"><h2>🤝 7. सप्लाई चेन व चैनल मार्जिन रिपोर्ट</h2></div><div class="card-body table-wrap"><table><thead><tr><th>चैनल लेवल (Channel Tier)</th><th class="num">खरीद भाव (With GST)</th><th class="num">बिक्री भाव (With GST)</th><th class="num">प्रति पैकेट मार्जिन (₹)</th><th class="num">प्रति बॉक्स मार्जिन (₹)</th><th class="num">मार्जिन %</th></tr></thead><tbody id="channel_table_body"></tbody></table></div></div>
+    </section>
+
+    <!-- 8. MONTHLY PROJECTION -->
+    <section id="sec-monthly" class="erp-section hidden">
+      <div class="card"><div class="card-header"><h2>📅 8. मासिक उत्पादन व मुनाफा प्रोजेक्शन (Monthly P&L)</h2></div><div class="card-body">
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="field"><label>प्रतिदिन उत्पादन (Boxes / Day)</label><input type="number" id="plan_boxes_day" value="250" oninput="calculate()"></div>
+          <div class="field"><label>महीने में कार्य दिवस (Days)</label><input type="number" id="plan_days" value="26" oninput="calculate()"></div>
+          <div class="field"><label>फिक्स्ड खर्च: स्टाफ/किराया/EMI (₹)</label><input type="number" id="plan_fixed" value="65000" oninput="calculate()"></div>
+        </div>
+        <div id="batch_report" class="grid-3"></div>
+      </div></div>
+    </section>
+
+    <!-- 9. INVENTORY -->
+    <section id="sec-stock" class="erp-section hidden">
+      <div class="card"><div class="card-header"><h2>📦 9. कच्चा माल व पैकेजिंग गोदाम स्टॉक</h2><div style="display:flex; gap:8px; align-items:center;"><input type="number" id="deduct_boxes" value="100" style="width:85px; padding:6px; border:1px solid #cbd5e1; border-radius:6px; font-weight:700;"><button class="btn btn-danger" onclick="consumeBatchStock()">⚡ Deduct Stock</button></div></div><div class="card-body table-wrap"><table><thead><tr><th>सामग्री</th><th>इकाई</th><th class="num">वर्तमान स्टॉक</th><th class="num">मिनिमम लेवल</th><th>स्टेटस</th><th class="num">+ Stock In</th><th>एक्शन</th></tr></thead><tbody id="stock_table_body"></tbody></table></div></div>
+    </section>
+
+    <!-- 10. PRODUCTION REGISTER -->
+    <section id="sec-prod-reg" class="erp-section hidden">
+      <div class="card"><div class="card-header"><h2>🏭 10. दैनिक प्रोडक्शन रजिस्टर (Production Log)</h2><button class="btn btn-orange" onclick="recordBatchToRegister()">➕ करंट बैच जोड़ें</button></div><div class="card-body table-wrap"><table><thead><tr><th>तारीख</th><th>बैच विवरण</th><th class="num">मैदा (kg)</th><th class="num">तैयार पैकेट</th><th class="num">बॉक्स</th><th class="num">अनुमानित मुनाफा</th></tr></thead><tbody id="prod_reg_body"></tbody></table></div></div>
+    </section>
+
+    <!-- 11. SALES REGISTER -->
+    <section id="sec-sales-reg" class="erp-section hidden">
+      <div class="grid-2">
+        <div class="card"><div class="card-header"><h2>🧾 11. सेल्स बिलिंग व Tax Invoice</h2><div style="display:flex; gap:6px;"><button class="btn btn-success" onclick="saveSaleEntry()">➕ Save Sale</button><button class="btn btn-accent" onclick="printTaxInvoice()">🖨️ Print</button></div></div><div class="card-body grid-2">
+          <div class="field"><label>आपकी फर्म (Seller)</label><input type="text" id="inv_seller_name" value="ZOODALA FOODS PVT. LTD." oninput="renderInvoice()"></div>
+          <div class="field"><label>आपका GSTIN</label><input type="text" id="inv_seller_gst" value="10AAACZ1234F1Z5" oninput="renderInvoice()"></div>
+          <div class="field" style="grid-column: span 2;"><label>फैक्ट्री पता</label><input type="text" id="inv_seller_addr" value="Industrial Area, Mairwa, Siwan, Bihar" oninput="renderInvoice()"></div>
+          <div class="field"><label>डिस्ट्रीब्यूटर नाम (Buyer)</label><input type="text" id="inv_buyer_name" value="Maa Vaishno Enterprises" oninput="renderInvoice()"></div>
+          <div class="field"><label>पार्टी GSTIN</label><input type="text" id="inv_buyer_gst" value="10AAEFM5678K1Z2" oninput="renderInvoice()"></div>
+          <div class="field"><label>इनवॉइस नंबर</label><input type="text" id="inv_no" value="ZDL/2026-27/001" oninput="renderInvoice()"></div>
+          <div class="field"><label>तारीख</label><input type="date" id="inv_date" oninput="renderInvoice()"></div>
+          <div class="field"><label>बॉक्स संख्या (Boxes)</label><input type="number" step="0.01" id="inv_boxes" value="50" oninput="renderInvoice()"></div>
+          <div class="field"><label>टैक्स प्रकार</label><select id="inv_tax_type" onchange="renderInvoice()"><option value="intra">Same State (CGST + SGST)</option><option value="inter">Other State (IGST)</option></select></div>
+        </div></div>
+
+        <div id="printable-invoice" class="invoice-paper">
+          <div class="inv-top"><div><strong style="font-size:1.15rem; color:#0f294a;" id="p_seller_name">ZOODALA FOODS PVT. LTD.</strong><br><span style="font-size:0.78rem;" id="p_seller_addr"></span><br><strong style="font-size:0.78rem;">GSTIN: <span id="p_seller_gst"></span></strong></div><div style="text-align:right; font-size:0.8rem;"><strong style="color:#ea580c; font-size:0.95rem;">TAX INVOICE</strong><br>No: <strong id="p_inv_no"></strong><br>Date: <strong id="p_inv_date"></strong></div></div>
+          <div class="inv-box-grid"><div class="inv-box"><strong>Billed To:</strong><br><span id="p_buyer_name"></span><br>GSTIN: <span id="p_buyer_gst"></span></div><div class="inv-box"><strong>HSN:</strong> 19021900<br><strong>Packing:</strong> <span id="p_pack_info"></span></div></div>
+          <table class="inv-table"><thead><tr><th>Description</th><th class="num">Boxes</th><th class="num">Rate/Box</th><th class="num">Taxable</th></tr></thead><tbody><tr><td id="p_item_desc">Zoodala Noodles</td><td class="num" id="p_qty_box">50</td><td class="num" id="p_rate_box">₹0.00</td><td class="num" id="p_taxable">₹0.00</td></tr></tbody></table>
+          <div style="margin-top:12px; text-align:right; font-size:0.84rem;"><div>Taxable: <strong id="p_sub_total">₹0.00</strong></div><div id="row_cgst">CGST + SGST: <strong id="p_cgst_sgst">₹0.00</strong></div><div id="row_igst" class="hidden">IGST: <strong id="p_igst">₹0.00</strong></div><div style="font-size:1rem; margin-top:4px; color:#0f294a;">Grand Total: <strong id="p_grand_total">₹0.00</strong></div></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px;"><div class="card-header"><h2>सेल्स रजिस्टर इतिहास (Saved Sales Entries)</h2></div><div class="card-body table-wrap"><table><thead><tr><th>तारीख</th><th>इनवॉइस नं.</th><th>पार्टी नाम</th><th class="num">बॉक्स</th><th class="num">Taxable (₹)</th><th class="num">Grand Total (₹)</th></tr></thead><tbody id="sales_reg_body"></tbody></table></div></div>
+    </section>
+
+    <!-- 12. LEDGER & BACKUP -->
+    <section id="sec-ledger" class="erp-section hidden">
+      <div class="grid-2">
+        <div class="card"><div class="card-header"><h2>📚 12. अकाउंट्स व GST समरी लेजर</h2></div><div class="card-body">
+          <div class="ledger-row"><span>कुल दर्ज प्रोडक्शन (Boxes):</span><strong id="acc_tot_prod">0 Boxes</strong></div>
+          <div class="ledger-row"><span>कुल सेल्स टर्नओवर (Ex-GST):</span><strong id="acc_tot_sales">₹0.00</strong></div>
+          <div class="ledger-row"><span>कुल बिलिंग राशि (With GST):</span><strong id="acc_tot_gross">₹0.00</strong></div>
+          <div class="ledger-row total"><span>अनुमानित संचित मुनाफा:</span><span class="pos" id="acc_tot_profit">₹0.00</span></div>
+        </div></div>
+        <div class="card"><div class="card-header"><h2>💾 डेटा बैकअप व रीसेट (Backup & Restore)</h2></div><div class="card-body" style="display:flex; flex-direction:column; gap:10px;">
+          <button class="btn btn-success" onclick="saveAll()">💾 ब्राउज़र में डेटा सेव करें (Save Local)</button>
+          <button class="btn btn-accent" onclick="exportJSON()">⬇️ JSON डेटा बैकअप डाउनलोड करें</button>
+          <button class="btn btn-outline" onclick="downloadHTMLApp()">📱 ऑफलाइन HTML ऐप फाइल डाउनलोड करें</button>
+          <button class="btn btn-danger" onclick="resetAllData()">⚠️ डिफ़ॉल्ट रेट्स पर रीसेट करें</button>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ZOODALA ERP V2 ADVANCED MODULES -->
+    <section id="sec-advanced-cost" class="erp-section hidden">
+      <div class="card"><div class="card-header"><h2>Phase 1 — Advanced Costing Engine</h2><span class="badge badge-ok">Yield-aware formula</span></div><div class="card-body">
+        <p>वेस्टेज प्रतिशत को वास्तविक Yield के अनुसार लागत में शामिल किया जाता है। उदाहरण: 5% वेस्टेज पर आवश्यक सामग्री गुणक 1/(1−0.05) = 1.05263 होगा।</p><div class="grid-3" style="margin-top:12px"><div class="field"><label>वेस्टेज %</label><input id="adv_waste" type="number" min="0" max="99" step="0.1" value="5"></div><div class="field"><label>बेस सामग्री लागत ₹</label><input id="adv_basecost" type="number" min="0" value="10000"></div><div class="field"><label>कुल लागत (वेस्टेज सहित)</label><input id="adv_costresult" readonly></div></div><button class="btn btn-orange" onclick="calcAdvancedCost()">Calculate Cost</button><div id="adv_costnote" class="kpi-sub" style="margin-top:10px"></div>
+      </div></div>
+      <div class="card"><div class="card-header"><h2>Costing Controls</h2></div><div class="card-body">मौजूदा BOM, SKU और GST रेट्स पुराने कैलकुलेटर में ही नियंत्रित होंगे। इस चरण में Waste/Yield सुधार और लागत जाँच उपलब्ध है।</div></div>
+    </section>
+    <section id="sec-advanced-inv" class="erp-section hidden"><div class="card"><div class="card-header"><h2>Phase 2 — Purchase & Inventory Ledger</h2></div><span class="badge badge-ok">Stock posting linked to purchase, production & sales</span><div class="card-body">
+      <div class="grid-4"><div class="field"><label>Supplier</label><input id="pur_supplier" placeholder="Supplier name"></div><div class="field"><label>Invoice No.</label><input id="pur_invoice" placeholder="Purchase invoice"></div><div class="field"><label>Material</label><select id="pur_item"></select></div><div class="field"><label>Quantity</label><input id="pur_qty" type="number" min="0.001" step="0.001"></div><div class="field"><label>Rate (₹/unit, Ex-GST)</label><input id="pur_rate" type="number" min="0" step="0.01"></div><div class="field"><label>GST %</label><input id="pur_gst" type="number" min="0" max="28" value="5"></div><div class="field"><label>Date</label><input id="pur_date" type="date"></div></div><button class="btn btn-success" onclick="savePurchase()">Save Purchase & Add Stock</button><div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>Date</th><th>Supplier</th><th>Invoice</th><th>Material</th><th>Qty</th><th>Taxable</th><th>GST</th><th>Total</th></tr></thead><tbody id="purchase_rows"></tbody></table></div>
+    </div></div></section>
+    <section id="sec-advanced-prod" class="erp-section hidden"><div class="card"><div class="card-header"><h2>Phase 3 — Production Batch Control • Auto Material Issue & Finished Stock</h2></div><div class="card-body"><div class="grid-4"><div class="field"><label>Batch No.</label><input id="prd_batch" placeholder="BATCH-001"></div><div class="field"><label>SKU</label><select id="prd_sku"><option>₹5</option><option>₹10</option><option>₹20</option></select></div><div class="field"><label>Planned Packets</label><input id="prd_plan" type="number" min="1"></div><div class="field"><label>Actual Good Packets</label><input id="prd_actual" type="number" min="0"></div><div class="field"><label>Rejected Packets</label><input id="prd_reject" type="number" min="0" value="0"></div><div class="field"><label>Production Date</label><input id="prd_date" type="date"></div></div><button class="btn btn-success" onclick="saveProduction()">Save Production Batch</button><div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>Date</th><th>Batch</th><th>SKU</th><th>Plan</th><th>Good</th><th>Reject</th><th>Yield %</th></tr></thead><tbody id="production_rows"></tbody></table></div></div></div></section>
+    <section id="sec-advanced-sales" class="erp-section hidden"><div class="card"><div class="card-header"><h2>Phase 4 — Sales, Customer & Payment Receipts • Finished Stock Deduction</h2></div><div class="card-body"><div class="grid-4"><div class="field"><label>Customer</label><input id="sale_customer" placeholder="Customer / Distributor"></div><div class="field"><label>Invoice No.</label><input id="sale_invoice" placeholder="INV-001"></div><div class="field"><label>Finished SKU</label><select id="sale_sku"><option value="0">₹5 Pack</option><option value="1">₹10 Pack</option><option value="2">₹20 Pack</option></select></div><div class="field"><label>Quantity (Packets)</label><input id="sale_qty" type="number" min="1" step="1" value="1"></div><div class="field"><label>Invoice Amount ₹ (incl. GST)</label><input id="sale_amount" type="number" min="0" step="0.01"></div><div class="field"><label>Payment Received ₹</label><input id="sale_paid" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Date</label><input id="sale_date" type="date"></div></div><button class="btn btn-success" onclick="saveAdvancedSale()">Save Sales Invoice & Deduct Finished Stock</button><div class="grid-3" style="margin-top:14px"><div class="field"><label>Receipt against Invoice</label><select id="receipt_invoice"></select></div><div class="field"><label>Receipt Amount ₹</label><input id="receipt_amount" type="number" min="0.01" step="0.01"></div><div class="field"><label>Payment Mode</label><select id="receipt_mode"><option>Cash</option><option>Bank</option><option>UPI</option><option>Cheque</option></select></div></div><button class="btn btn-accent" style="margin-top:8px" onclick="recordReceipt()">Record Additional Receipt</button><div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>Date</th><th>Invoice</th><th>Customer</th><th>SKU</th><th>Qty</th><th>Invoice ₹</th><th>Received ₹</th><th>Outstanding ₹</th></tr></thead><tbody id="advanced_sales_rows"></tbody></table></div></div></div></section>
+    <section id="sec-advanced-accounts" class="erp-section hidden"><div class="card"><div class="card-header"><h2>Phase 5 — Accounts & Ledger</h2></div><div class="card-body"><div class="grid-4"><div class="field"><label>Transaction Date</label><input id="acc_date" type="date"></div><div class="field"><label>Account Head</label><select id="acc_head"><option>Cash</option><option>Bank</option><option>Purchase</option><option>Sales</option><option>Expense</option><option>Capital</option><option>Other</option></select></div><div class="field"><label>Type</label><select id="acc_type"><option value="debit">Debit</option><option value="credit">Credit</option></select></div><div class="field"><label>Amount ₹</label><input id="acc_amount" type="number" min="0.01" step="0.01"></div><div class="field"><label>Party / Narration</label><input id="acc_note" placeholder="Party name / details"></div></div><button class="btn btn-success" onclick="saveLedgerEntry()">Post Ledger Entry</button><div class="grid-3" style="margin:14px 0"><div class="kpi-box"><div class="kpi-title">Total Debit</div><div class="kpi-val" id="ledger_debit">₹0</div></div><div class="kpi-box blue"><div class="kpi-title">Total Credit</div><div class="kpi-val" id="ledger_credit">₹0</div></div><div class="kpi-box green"><div class="kpi-title">Net (Credit − Debit)</div><div class="kpi-val" id="ledger_net">₹0</div></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Head</th><th>Type</th><th>Amount</th><th>Narration</th></tr></thead><tbody id="ledger_rows"></tbody></table></div><p class="kpi-sub">यह प्रारंभिक cashbook/ledger है; statutory double-entry accounting और audited balance sheet का विकल्प नहीं।</p></div></div></section>
+    <section id="sec-advanced-gst" class="erp-section hidden"><div class="card"><div class="card-header"><h2>Phase 6 — GST Summary • Purchase + Sales Register</h2></div><div class="card-body"><div class="grid-3"><div class="kpi-box"><div class="kpi-title">Purchase ITC (Recorded Purchases)</div><div class="kpi-val" id="gst_input_total">₹0.00</div></div><div class="kpi-box blue"><div class="kpi-title">Sales Output GST (Legacy Sales)</div><div class="kpi-val" id="gst_output_total">₹0.00</div></div><div class="kpi-box green"><div class="kpi-title">Indicative Net GST</div><div class="kpi-val" id="gst_net_total">₹0.00</div></div></div><div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>Purchase GST</th><th>Output GST</th><th>Net Difference</th><th>Note</th></tr></thead><tbody id="gst_rows"></tbody></table></div><p class="kpi-sub">GST summary केवल दर्ज ERP entries पर आधारित है। सही HSN, place of supply, eligibility, credit notes और return reconciliation की जाँच CA से करें।</p></div></div></section>
+    <section id="sec-advanced-admin" class="erp-section hidden"><div class="card"><div class="card-header"><h2>Phase 7 — Backup, Restore & Local Security • v2.1</h2></div><div class="card-body"><div class="grid-3"><div class="field"><label>Local App PIN (4–8 अंक)</label><input id="admin_pin" type="password" inputmode="numeric" maxlength="8" placeholder="Set PIN"></div><div class="field"><label>Confirm PIN</label><input id="admin_pin2" type="password" inputmode="numeric" maxlength="8" placeholder="Confirm PIN"></div><div class="field"><label>Restore JSON Backup</label><input id="restore_file" type="file" accept="application/json"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-success" onclick="setLocalPin()">Set / Update PIN</button><button class="btn btn-accent" onclick="restoreBackup()">Import & Restore</button><button class="btn btn-outline" onclick="exportFullBackup()">Download Full Backup</button><button class="btn btn-danger" onclick="lockERP()">Lock ERP</button></div><div id="security_status" class="kpi-sub" style="margin-top:12px">PIN protection is optional and applies only within this browser profile.</div><h3 style="margin-top:18px">Audit Log</h3><div class="table-wrap"><table><thead><tr><th>Time</th><th>Action</th><th>Details</th></tr></thead><tbody id="audit_rows"></tbody></table></div><p class="kpi-sub">महत्वपूर्ण सीमा: यह v2.0 अभी browser-local ERP है। Multi-device cloud sync, server authentication, role permissions और encrypted server backup के लिए अलग backend/database deployment आवश्यक है।</p></div></div></section>
+
+    <section id="sec-bi" class="erp-section hidden">
+      <div class="card"><div class="card-header"><h2>📈 Business Intelligence & Automation — v2.2</h2><span class="badge badge-ok">Live analysis from saved ERP records</span></div><div class="card-body">
+        <div class="grid-3"><div class="field"><label>Analysis Month</label><input type="month" id="bi_month" onchange="renderBI()"></div><div class="field"><label>Demand Forecast Window</label><select id="bi_forecast_days" onchange="renderBI()"><option value="7">अगले 7 दिन</option><option value="14" selected>अगले 14 दिन</option><option value="30">अगले 30 दिन</option></select></div><div class="field"><label>Low Stock Alert</label><span class="kpi-sub">Inventory के Minimum Stock स्तर पर आधारित</span></div></div>
+        <div class="grid-4" style="margin-top:12px"><div class="kpi-box"><div class="kpi-title">Selected Month Sales</div><div class="kpi-val" id="bi_sales">₹0</div></div><div class="kpi-box blue"><div class="kpi-title">Production (Good Packets)</div><div class="kpi-val" id="bi_production">0</div></div><div class="kpi-box green"><div class="kpi-title">Customer Outstanding</div><div class="kpi-val" id="bi_outstanding">₹0</div></div><div class="kpi-box orange"><div class="kpi-title">Low Stock Items</div><div class="kpi-val" id="bi_low_count">0</div></div></div>
+        <div class="grid-2" style="margin-top:14px"><div class="card" style="margin:0"><div class="card-header"><h3>⚠️ Reorder Recommendations</h3><button class="btn btn-outline" onclick="exportBI('reorder')">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Item</th><th>Available</th><th>Minimum</th><th>Suggested Reorder</th></tr></thead><tbody id="bi_reorder_rows"></tbody></table></div></div>
+        <div class="card" style="margin:0"><div class="card-header"><h3>🤖 Production Planning Suggestions</h3></div><div class="card-body" id="bi_plan_suggestions" class="kpi-sub">डेटा विश्लेषण किया जा रहा है...</div></div></div>
+        <div class="card" style="margin-top:14px"><div class="card-header"><h3>SKU-wise Sales Performance</h3><button class="btn btn-outline" onclick="exportBI('sales')">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>SKU</th><th>Sold Packets</th><th>Sales Amount</th><th>Invoice Count</th></tr></thead><tbody id="bi_sku_rows"></tbody></table></div></div>
+        <div class="card" style="margin-top:14px"><div class="card-header"><h3>📊 Business Alerts & Data Quality</h3></div><div class="card-body" id="bi_alerts"></div></div>
+        <p class="kpi-sub">Forecast ऐतिहासिक दर्ज बिक्री के औसत पर आधारित अनुमान है, confirmed customer order नहीं। Profitability, cashflow और statutory reports के लिए पूर्ण double-entry accounting, सभी खर्च और सत्यापित GST डेटा आवश्यक है।</p>
+      </div></div>
+    </section>
+  </main>
+</div>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  const recipe = [
+    { id: 'rm_maida',  name: 'मैदा (Refined Wheat Flour)', gst: 5,  qty: 81.50 },
+    { id: 'rm_oil',    name: 'पामोलीन तेल (Frying Oil)',     gst: 5,  qty: 16.00 },
+    { id: 'rm_salt',   name: 'नमक (Iodized Salt)',           gst: 0,  qty: 1.50  },
+    { id: 'rm_soda',   name: 'सोडियम कार्बोनेट',            gst: 18, qty: 0.25  },
+    { id: 'rm_potash', name: 'पोटेशियम कार्बोनेट',          gst: 18, qty: 0.25  },
+    { id: 'rm_stpp',   name: 'STPP (Food Grade)',            gst: 18, qty: 0.20  },
+    { id: 'rm_guar',   name: 'गुआर गम (Guar Gum)',           gst: 5,  qty: 0.28  },
+    { id: 'rm_tbhq',   name: 'TBHQ एंटीऑक्सीडेंट',           gst: 18, qty: 0.02  }
+  ];
+
+  let inventory = [
+    { name: 'मैदा (Maida)',          unit: 'kg',  stock: 2500, min: 500 },
+    { name: 'पामोलीन तेल (Palm Oil)', unit: 'kg',  stock: 600,  min: 150 },
+    { name: 'नूडल मसाला (Seasoning)', unit: 'kg',  stock: 200,  min: 40  },
+    { name: 'इनर मसाला फॉइल रोल',     unit: 'kg',  stock: 45,   min: 10  },
+    { name: 'आउटर प्रिंटेड रैपर रोल',  unit: 'kg',  stock: 140,  min: 30  },
+    { name: 'मास्टर कार्टन बॉक्स',     unit: 'pcs', stock: 800,  min: 150 },
+    { name: 'नमक', unit: 'kg', stock: 100, min: 20 },
+    { name: 'सोडियम कार्बोनेट', unit: 'kg', stock: 25, min: 5 },
+    { name: 'पोटेशियम कार्बोनेट', unit: 'kg', stock: 25, min: 5 },
+    { name: 'STPP Food Grade', unit: 'kg', stock: 20, min: 4 },
+    { name: 'Guar Gum', unit: 'kg', stock: 20, min: 4 },
+    { name: 'TBHQ', unit: 'kg', stock: 2, min: 0.5 },
+    { name: 'Finished Goods ₹5 Pack', unit: 'packets', stock: 0, min: 500 },
+    { name: 'Finished Goods ₹10 Pack', unit: 'packets', stock: 0, min: 300 },
+    { name: 'Finished Goods ₹20 Pack', unit: 'packets', stock: 0, min: 150 }
+  ];
+
+  let rateGstMode = 'with';
+  let prodRegister = [];
+  let salesRegister = [];
+  let latest = {};
+  let expenseExportRows = [];
+
+  function setRateGstMode(mode) {
+    if (rateGstMode === mode) return;
+    const convertField = (id, gstPct) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const cur = parseFloat(el.value) || 0;
+      const mult = 1 + gstPct / 100;
+      el.value = mode === 'ex' ? (cur / mult).toFixed(2) : (cur * mult).toFixed(2);
+    };
+    recipe.forEach(item => convertField(item.id, item.gst));
+    convertField('pk_masala_rate', 5);
+    convertField('pk_foil_rate', 18);
+    convertField('pk_wrap_rate', 18);
+    convertField('pk_box_rate', 18);
+    rateGstMode = mode;
+    updateGstModeUI();
+    calculate();
+  }
+
+  function updateGstModeUI() {
+    const isWith = rateGstMode === 'with';
+    ['btnGstWith', 'btnGstWith2'].forEach(id => document.getElementById(id)?.classList.toggle('active', isWith));
+    ['btnGstEx', 'btnGstEx2'].forEach(id => document.getElementById(id)?.classList.toggle('active', !isWith));
+    document.getElementById('raw_card_title').innerText = isWith ? '🌾 3. कच्चा माल रेट (₹/kg — With GST)' : '🌾 3. कच्चा माल रेट (₹/kg — Without GST)';
+    document.getElementById('pack_card_title').innerText = isWith ? '📦 मसाला व पैकेजिंग मटेरियल (With GST)' : '📦 मसाला व पैकेजिंग मटेरियल (Without GST)';
+    document.getElementById('pack_mode_badge').innerText = isWith ? 'With GST Mode' : 'Without GST Mode';
+    document.getElementById('pi_mode_badge').innerText = isWith ? 'Input Mode: With GST' : 'Input Mode: Without GST';
+  }
+
+  function parsePurchaseRate(inputVal, gstPct) {
+    const mult = 1 + gstPct / 100;
+    if (rateGstMode === 'with') {
+      const gross = inputVal;
+      const base = gross / mult;
+      return { base, gross, tax: gross - base };
+    } else {
+      const base = inputVal;
+      const gross = base * mult;
+      return { base, gross, tax: gross - base };
+    }
+  }
+
+  function toggleSidebar(open) {
+    document.getElementById('appSidebar').classList.toggle('open', open);
+    document.getElementById('sidebarOverlay').classList.toggle('show', open);
+  }
+
+  function openSection(secId, title, btn) {
+    document.querySelectorAll('.erp-section').forEach(s => s.classList.add('hidden'));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    document.getElementById(secId).classList.remove('hidden');
+    btn.classList.add('active');
+    document.getElementById('currentSectionTitle').innerText = title;
+    toggleSidebar(false);
+    if (secId === 'sec-sales-reg') renderInvoice();
+    if (secId === 'sec-stock') renderStock();
+  }
+
+  function val(id) { return parseFloat(document.getElementById(id).value) || 0; }
+  function setVal(id, v) { if (document.getElementById(id)) document.getElementById(id).value = v; }
+
+  function syncMaidaInput(v) { setVal('bs_maida_kg', v); setVal('dash_maida_quick', v); calculate(); }
+  function syncOrderQty(v) { setVal('order_qty', v); setVal('dash_ord_quick', v); calculate(); }
+  function syncCakeWt(v) { setVal('bs_cake_g', v); setVal('sku_cake_wt', v); calculate(); }
+  function syncMasalaWt(v) { setVal('bs_masala_g', v); setVal('pk_masala_wt', v); calculate(); }
+  function syncWastePct(v) { setVal('bs_waste_pct', v); setVal('mfg_waste', v); calculate(); }
+
+  function loadPreset() {
+    const p = document.getElementById('skuPreset').value;
+    if (p === 'mrp5') { syncCakeWt(20); syncMasalaWt(4); setVal('pk_box_cnt', 120); setVal('sku_mrp', 5); setVal('bill_dist_rate', 3.14); setVal('bill_ret_rate', 3.80); syncOrderQty(120); }
+    else if (p === 'mrp10') { syncCakeWt(45); syncMasalaWt(7); setVal('pk_box_cnt', 60); setVal('sku_mrp', 10); setVal('bill_dist_rate', 6.40); setVal('bill_ret_rate', 7.60); syncOrderQty(60); }
+    else if (p === 'mrp20') { syncCakeWt(95); syncMasalaWt(12); setVal('pk_box_cnt', 30); setVal('sku_mrp', 20); setVal('bill_dist_rate', 13.00); setVal('bill_ret_rate', 15.20); syncOrderQty(30); }
+    calculate();
+  }
+
+  function applyIndentPackPreset() {
+    const p = document.getElementById('pi_pack_type').value;
+    if (p !== 'custom') { document.getElementById('skuPreset').value = p; loadPreset(); }
+    else { calculate(); }
+  }
+
+  function printExpenseSheet() {
+    document.getElementById('ps_firm_name').innerText = document.getElementById('inv_seller_name')?.value || 'ZOODALA FOODS PVT. LTD.';
+    document.getElementById('ps_target_info').innerText = `${val('pi_target_pkts').toLocaleString()} Packets (₹${val('sku_mrp')} MRP | ${val('sku_cake_wt')}g+${val('pk_masala_wt')}g)`;
+    document.getElementById('ps_print_date').innerText = new Date().toLocaleDateString('en-IN');
+    document.body.classList.add('print-expense-mode');
+    window.print();
+    setTimeout(() => document.body.classList.remove('print-expense-mode'), 600);
+  }
+
+  function printTaxInvoice() {
+    document.body.classList.remove('print-expense-mode');
+    window.print();
+  }
+
+  function exportExpenseCSV() {
+    const targetPkts = val('pi_target_pkts');
+    let csv = `Zoodala Foods - Material Expense Sheet (${targetPkts} Packets @ Rs.${val('sku_mrp')} MRP)\n`;
+    csv += 'Sr,Material / Expense,Required Qty,Unit,Base Rate (Ex-GST),Gross Rate (With GST),Net Expense (Ex-GST),GST/ITC,Total Expense (With GST)\n';
+    expenseExportRows.forEach(r => {
+      csv += `${r.sr},"${r.name}",${r.qty},${r.unit},${r.baseRate},${r.grossRate},${r.exAmt},${r.itcAmt},${r.grAmt}\n`;
+    });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' }));
+    a.download = `Zoodala_Expense_Sheet_${targetPkts}_Pkts.csv`;
+    a.click();
+  }
+
+  function calculate() {
+    let batchQty = 0, batchBaseCost = 0, batchITC = 0, bomHtml = '';
+    recipe.forEach((item, idx) => {
+      const rInfo = parsePurchaseRate(val(item.id), item.gst);
+      const hintEl = document.getElementById('hint_' + item.id);
+      if (hintEl) hintEl.innerText = rateGstMode === 'with' ? `Base: ₹${rInfo.base.toFixed(2)} + GST ₹${rInfo.tax.toFixed(2)}` : `With GST: ₹${rInfo.gross.toFixed(2)} (+₹${rInfo.tax.toFixed(2)} tax)`;
+      const lBase = rInfo.base * item.qty;
+      const lITC = rInfo.tax * item.qty;
+      batchQty += item.qty; batchBaseCost += lBase; batchITC += lITC;
+      bomHtml += `<tr><td>${item.name}</td><td>${item.gst}%</td><td><input type="number" step="0.01" value="${item.qty}" onchange="recipe[${idx}].qty=parseFloat(this.value)||0; calculate();"></td><td class="num">₹${rInfo.base.toFixed(2)}</td><td class="num">₹${lITC.toFixed(2)}</td></tr>`;
+    });
+    document.getElementById('bom_table_body').innerHTML = bomHtml;
+    document.getElementById('bom_total_badge').innerText = `${batchQty.toFixed(2)} kg`;
+
+    const wastePct = Math.min(99, Math.max(0, val('mfg_waste')));
+    const wf = 1 / (1 - wastePct / 100);
+    const cakeWtKg = val('sku_cake_wt') / 1000;
+    const costNoodle = (batchBaseCost / (batchQty || 1)) * wf * cakeWtKg;
+    const itcNoodle = (batchITC / (batchQty || 1)) * wf * cakeWtKg;
+
+    const masInfo = parsePurchaseRate(val('pk_masala_rate'), 5);
+    const foilInfo = parsePurchaseRate(val('pk_foil_rate'), 18);
+    const wrapInfo = parsePurchaseRate(val('pk_wrap_rate'), 18);
+    const boxInfo  = parsePurchaseRate(val('pk_box_rate'), 18);
+
+    const setHint = (id, info) => {
+      const el = document.getElementById(id);
+      if (el) el.innerText = rateGstMode === 'with' ? `Base: ₹${info.base.toFixed(2)} + GST ₹${info.tax.toFixed(2)}` : `With GST: ₹${info.gross.toFixed(2)} (+₹${info.tax.toFixed(2)} tax)`;
+    };
+    setHint('hint_pk_masala', masInfo); setHint('hint_pk_foil', foilInfo); setHint('hint_pk_wrap', wrapInfo); setHint('hint_pk_box', boxInfo);
+
+    const masWtKg = val('pk_masala_wt') / 1000;
+    const costMasala = masInfo.base * masWtKg;
+    const itcMasala = masInfo.tax * masWtKg;
+
+    const foilUnitBase = foilInfo.base / (val('pk_foil_cnt') || 1);
+    const wrapUnitBase = wrapInfo.base / (val('pk_wrap_cnt') || 1);
+    const boxUnitBase  = boxInfo.base  / (val('pk_box_cnt')  || 1);
+    const costPack = foilUnitBase + wrapUnitBase + boxUnitBase;
+
+    const foilUnitTax = foilInfo.tax / (val('pk_foil_cnt') || 1);
+    const wrapUnitTax = wrapInfo.tax / (val('pk_wrap_cnt') || 1);
+    const boxUnitTax  = boxInfo.tax  / (val('pk_box_cnt')  || 1);
+    const itcPack = foilUnitTax + wrapUnitTax + boxUnitTax;
+
+    const utilPerPic = val('mfg_util_pic');
+    const laborPerPic = val('mfg_labor_pic');
+    const costMfg = (utilPerPic + laborPerPic) * wf;
+
+    const unitCost = costNoodle + costMasala + costPack + costMfg;
+    const unitITC = itcNoodle + itcMasala + itcPack;
+
+    const outGst = val('out_gst_rate');
+    const distGross = val('bill_dist_rate');
+    const distBase = distGross / (1 + outGst / 100);
+    const distTax = distGross - distBase;
+    const unitNetGst = distTax - unitITC;
+    const unitProfit = distBase - unitCost;
+    const marginPct = distBase > 0 ? (unitProfit / distBase) * 100 : 0;
+
+    const qty = val('order_qty');
+    const boxCnt = val('pk_box_cnt') || 1;
+
+    const maidaKg = val('bs_maida_kg');
+    const maidaRatio = (recipe[0].qty || 81.5) / (batchQty || 100);
+    const grossCakeKg = maidaKg / maidaRatio;
+    const usableCakeKg = grossCakeKg * (1 - wastePct / 100);
+    const batchPkts = Math.floor((usableCakeKg * 1000) / (val('bs_cake_g') || 20));
+    const batchBoxes = batchPkts / boxCnt;
+    const batchProfit = batchPkts * unitProfit;
+
+    latest = { unitCost, unitITC, unitProfit, unitNetGst, distBase, distGross, outGst, boxCnt, maidaKg, usableCakeKg, batchPkts, batchBoxes, batchProfit };
+
+    document.getElementById('d_unit_cost').innerText = `₹${unitCost.toFixed(3)}`;
+    document.getElementById('d_sku_info').innerText = `₹${val('sku_mrp')} MRP (${val('sku_cake_wt')}g + ${val('pk_masala_wt')}g)`;
+    document.getElementById('d_unit_profit').innerText = `₹${unitProfit.toFixed(3)}`;
+    document.getElementById('d_box_profit').innerText = `प्रति बॉक्स (${boxCnt} pcs): ₹${(unitProfit * boxCnt).toFixed(2)}`;
+    document.getElementById('d_batch_pkts').innerText = `${batchPkts.toLocaleString()} Pkts`;
+    document.getElementById('d_batch_profit').innerText = `बैच मुनाफा: ₹${batchProfit.toFixed(2)}`;
+    document.getElementById('d_ord_gst').innerText = `₹${(unitNetGst * qty).toFixed(2)}`;
+    document.getElementById('d_ord_profit').innerText = `ऑर्डर मुनाफा: ₹${(unitProfit * qty).toFixed(2)}`;
+
+    document.getElementById('d_cake_kg').innerText = `${usableCakeKg.toFixed(2)} kg`;
+    document.getElementById('d_pkts_res').innerText = `${batchPkts.toLocaleString()} Packets`;
+    document.getElementById('d_boxes_res').innerText = `${batchBoxes.toFixed(2)} Boxes`;
+    document.getElementById('d_batch_prof_res').innerText = `₹${batchProfit.toFixed(2)}`;
+
+    document.getElementById('d_margin_badge').innerText = `Margin: ${marginPct.toFixed(1)}%`;
+    document.getElementById('d_rm_cost').innerText = `₹${(costNoodle + costMasala).toFixed(3)}`;
+    document.getElementById('d_pk_cost').innerText = `₹${(costPack + costMfg).toFixed(3)}`;
+    document.getElementById('d_bill_pair').innerText = `₹${distBase.toFixed(3)} / ₹${distGross.toFixed(3)}`;
+    document.getElementById('d_tax_pair').innerText = `₹${unitITC.toFixed(3)} / ₹${distTax.toFixed(3)}`;
+    document.getElementById('d_net_gst_unit').innerText = `₹${unitNetGst.toFixed(3)}`;
+
+    document.getElementById('bs_total_cake_kg').innerText = `${usableCakeKg.toFixed(2)} kg`;
+    document.getElementById('bs_total_packets').innerText = `${batchPkts.toLocaleString()} Packets`;
+    document.getElementById('bs_total_boxes').innerText = `${batchBoxes.toFixed(2)} Master Boxes (${boxCnt}/Box)`;
+    document.getElementById('bs_batch_cost').innerText = `₹${(batchPkts * unitCost).toFixed(2)}`;
+    document.getElementById('bs_batch_itc').innerText = `ITC: ₹${(batchPkts * unitITC).toFixed(2)}`;
+    document.getElementById('bs_batch_profit').innerText = `₹${batchProfit.toFixed(2)}`;
+    document.getElementById('bs_batch_gst').innerText = `Net GST: ₹${(batchPkts * unitNetGst).toFixed(2)}`;
+
+    let matRows = '';
+    const scale = grossCakeKg / (batchQty || 100);
+    recipe.forEach(item => {
+      const rKg = item.qty * scale;
+      const rInfo = parsePurchaseRate(val(item.id), item.gst);
+      matRows += `<tr><td>${item.name}</td><td class="num"><strong>${rKg.toFixed(3)} kg</strong></td><td class="num">₹${(rKg*rInfo.base).toFixed(2)}</td><td class="num">₹${(rKg*rInfo.tax).toFixed(2)}</td></tr>`;
+    });
+    matRows += `
+      <tr><td>नूडल मसाला</td><td class="num"><strong>${(batchPkts*masWtKg*wf).toFixed(2)} kg</strong></td><td class="num">₹${(batchPkts*costMasala).toFixed(2)}</td><td class="num">₹${(batchPkts*itcMasala).toFixed(2)}</td></tr>
+      <tr><td>इनर फॉइल रोल</td><td class="num"><strong>${((batchPkts/(val('pk_foil_cnt')||2000))*wf).toFixed(2)} kg</strong></td><td class="num">₹${(foilUnitBase*batchPkts).toFixed(2)}</td><td class="num">₹${(foilUnitTax*batchPkts).toFixed(2)}</td></tr>
+      <tr><td>आउटर रैपर रोल</td><td class="num"><strong>${((batchPkts/(val('pk_wrap_cnt')||500))*wf).toFixed(2)} kg</strong></td><td class="num">₹${(wrapUnitBase*batchPkts).toFixed(2)}</td><td class="num">₹${(wrapUnitTax*batchPkts).toFixed(2)}</td></tr>
+      <tr><td>मास्टर बॉक्स</td><td class="num"><strong>${batchBoxes.toFixed(2)} pcs</strong></td><td class="num">₹${(boxUnitBase*batchPkts).toFixed(2)}</td><td class="num">₹${(boxUnitTax*batchPkts).toFixed(2)}</td></tr>
+    `;
+    document.getElementById('bs_material_table').innerHTML = matRows;
+
+    const p5 = Math.floor((usableCakeKg * 1000) / 20);
+    const p10 = Math.floor((usableCakeKg * 1000) / 45);
+    const p20 = Math.floor((usableCakeKg * 1000) / 95);
+    document.getElementById('bs_sku_compare').innerHTML = `
+      <tr style="background:#fff7ed;"><td><strong>₹5 Pack (20g)</strong></td><td class="num"><strong>${p5.toLocaleString()}</strong></td><td class="num">${(p5/120).toFixed(1)} Box</td><td class="num">₹${(p5*5).toLocaleString()}</td></tr>
+      <tr><td>₹10 Pack (45g)</td><td class="num">${p10.toLocaleString()}</td><td class="num">${(p10/60).toFixed(1)} Box</td><td class="num">₹${(p10*10).toLocaleString()}</td></tr>
+      <tr><td>₹20 Pack (95g)</td><td class="num">${p20.toLocaleString()}</td><td class="num">${(p20/30).toFixed(1)} Box</td><td class="num">₹${(p20*20).toLocaleString()}</td></tr>
+    `;
+
+    const targetPkts = val('pi_target_pkts');
+    document.getElementById('pi_waste_display').value = val('mfg_waste');
+    document.getElementById('lbl_pi_pkts').innerText = targetPkts.toLocaleString();
+
+    const piTotalNoodleKg = targetPkts * cakeWtKg * wf;
+    const piBoxes = targetPkts / boxCnt;
+    const piExCost = targetPkts * unitCost;
+    const piTotalITC = targetPkts * unitITC;
+    const piGrossCost = piExCost + piTotalITC;
+    const piProfit = targetPkts * unitProfit;
+    const piMrpVal = targetPkts * val('sku_mrp');
+
+    document.getElementById('pi_kpi_noodle_kg').innerText = `${piTotalNoodleKg.toFixed(2)} kg`;
+    document.getElementById('pi_kpi_boxes').innerText = `${piBoxes.toFixed(2)} Master Boxes (${boxCnt}/Box)`;
+    document.getElementById('pi_kpi_ex_cost').innerText = `₹${piExCost.toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+    document.getElementById('pi_kpi_gross_cost').innerText = `₹${piGrossCost.toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+    document.getElementById('pi_kpi_itc').innerText = `जिसमें ITC वापस मिलेगा: ₹${piTotalITC.toFixed(2)}`;
+    document.getElementById('pi_kpi_profit').innerText = `₹${piProfit.toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+    document.getElementById('pi_kpi_mrp').innerText = `कुल MRP वैल्यू: ₹${piMrpVal.toLocaleString()}`;
+
+    let piRows = '';
+    let sr = 1;
+    let sumEx = 0, sumItc = 0, sumGr = 0;
+    expenseExportRows = [];
+
+    const addExpenseRow = (name, qtyVal, unitStr, baseRate, grossRate, exAmt, itcAmt, grAmt) => {
+      expenseExportRows.push({
+        sr, name, qty: qtyVal, unit: unitStr,
+        baseRate: baseRate.toFixed(2), grossRate: grossRate.toFixed(2),
+        exAmt: exAmt.toFixed(2), itcAmt: itcAmt.toFixed(2), grAmt: grAmt.toFixed(2)
+      });
+      piRows += `<tr><td>${sr++}</td><td><strong>${name}</strong></td><td class="num"><strong>${qtyVal} ${unitStr}</strong></td><td class="num">₹${baseRate.toFixed(2)} / ₹${grossRate.toFixed(2)}</td><td class="num">₹${exAmt.toFixed(2)}</td><td class="num">₹${itcAmt.toFixed(2)}</td><td class="num"><strong>₹${grAmt.toFixed(2)}</strong></td></tr>`;
+    };
+
+    recipe.forEach(item => {
+      const ratio = item.qty / (batchQty || 100);
+      const reqWt = piTotalNoodleKg * ratio;
+      const rInfo = parsePurchaseRate(val(item.id), item.gst);
+      const exAmt = reqWt * rInfo.base;
+      const itcAmt = reqWt * rInfo.tax;
+      const grAmt = reqWt * rInfo.gross;
+      sumEx += exAmt; sumItc += itcAmt; sumGr += grAmt;
+      addExpenseRow(item.name, reqWt.toFixed(3), 'kg', rInfo.base, rInfo.gross, exAmt, itcAmt, grAmt);
+    });
+
+    const piMasKg = targetPkts * masWtKg * wf;
+    const piMasEx = masInfo.base * piMasKg;
+    const piMasItc = masInfo.tax * piMasKg;
+    const piMasGr = masInfo.gross * piMasKg;
+    sumEx += piMasEx; sumItc += piMasItc; sumGr += piMasGr;
+    addExpenseRow('नूडल मसाला (Seasoning)', piMasKg.toFixed(3), 'kg', masInfo.base, masInfo.gross, piMasEx, piMasItc, piMasGr);
+
+    const piFoilKg = (targetPkts / (val('pk_foil_cnt') || 2000)) * wf;
+    const piFoilEx = piFoilKg * foilInfo.base;
+    const piFoilItc = piFoilKg * foilInfo.tax;
+    const piFoilGr = piFoilKg * foilInfo.gross;
+    sumEx += piFoilEx; sumItc += piFoilItc; sumGr += piFoilGr;
+    addExpenseRow('इनर मसाला फॉइल रोल', piFoilKg.toFixed(3), 'kg', foilInfo.base, foilInfo.gross, piFoilEx, piFoilItc, piFoilGr);
+
+    const piWrapKg = (targetPkts / (val('pk_wrap_cnt') || 500)) * wf;
+    const piWrapEx = piWrapKg * wrapInfo.base;
+    const piWrapItc = piWrapKg * wrapInfo.tax;
+    const piWrapGr = piWrapKg * wrapInfo.gross;
+    sumEx += piWrapEx; sumItc += piWrapItc; sumGr += piWrapGr;
+    addExpenseRow('आउटर प्रिंटेड रैपर रोल', piWrapKg.toFixed(3), 'kg', wrapInfo.base, wrapInfo.gross, piWrapEx, piWrapItc, piWrapGr);
+
+    const piBoxEx = piBoxes * boxInfo.base;
+    const piBoxItc = piBoxes * boxInfo.tax;
+    const piBoxGr = piBoxes * boxInfo.gross;
+    sumEx += piBoxEx; sumItc += piBoxItc; sumGr += piBoxGr;
+    addExpenseRow(`मास्टर कार्टन बॉक्स (${boxCnt} pcs/box)`, piBoxes.toFixed(2), 'pcs', boxInfo.base, boxInfo.gross, piBoxEx, piBoxItc, piBoxGr);
+
+    const piUtilCost = targetPkts * utilPerPic * wf;
+    sumEx += piUtilCost; sumGr += piUtilCost;
+    addExpenseRow('बिजली, स्टीम व फ्यूल खर्च (Per Pic)', targetPkts.toLocaleString(), 'pcs', utilPerPic, utilPerPic, piUtilCost, 0, piUtilCost);
+
+    const piLabCost = targetPkts * laborPerPic * wf;
+    sumEx += piLabCost; sumGr += piLabCost;
+    addExpenseRow('लेबर व फैक्ट्री ओवरहेड्स (Per Pic)', targetPkts.toLocaleString(), 'pcs', laborPerPic, laborPerPic, piLabCost, 0, piLabCost);
+
+    piRows += `<tr class="total-row"><td colspan="4">कुल योग (Total Expense for ${targetPkts.toLocaleString()} Packets)</td><td class="num">₹${sumEx.toFixed(2)}</td><td class="num">₹${sumItc.toFixed(2)}</td><td class="num" style="color:#0d8a53;">₹${sumGr.toFixed(2)}</td></tr>`;
+    expenseExportRows.push({ sr: 'TOTAL', name: `Total Expense (${targetPkts} Packets)`, qty: '', unit: '', baseRate: '', grossRate: '', exAmt: sumEx.toFixed(2), itcAmt: sumItc.toFixed(2), grAmt: sumGr.toFixed(2) });
+    document.getElementById('pi_full_table').innerHTML = piRows;
+
+    document.getElementById('p3_noodle').innerText = `₹${costNoodle.toFixed(3)}`;
+    document.getElementById('p3_masala').innerText = `₹${costMasala.toFixed(3)}`;
+    document.getElementById('p3_pack').innerText = `₹${costPack.toFixed(3)}`;
+    document.getElementById('p3_mfg').innerText = `₹${costMfg.toFixed(3)}`;
+    document.getElementById('p3_total').innerText = `₹${unitCost.toFixed(3)}`;
+
+    document.getElementById('u_inv').innerText = `₹${distGross.toFixed(3)}`;
+    document.getElementById('u_base').innerText = `₹${distBase.toFixed(3)}`;
+    document.getElementById('u_out_tax').innerText = `+₹${distTax.toFixed(3)}`;
+    document.getElementById('u_itc').innerText = `-₹${unitITC.toFixed(3)}`;
+    document.getElementById('u_net_gst').innerText = `₹${unitNetGst.toFixed(3)}`;
+    document.getElementById('u_profit').innerText = `₹${unitProfit.toFixed(3)}`;
+
+    document.getElementById('lbl_ord_qty').innerText = qty;
+    document.getElementById('lbl_box_eq').innerText = `${(qty / boxCnt).toFixed(2)} Box`;
+    document.getElementById('o_inv_kpi').innerText = `₹${(distGross * qty).toFixed(2)}`;
+    document.getElementById('o_base_kpi').innerText = `₹${(distBase * qty).toFixed(2)}`;
+    document.getElementById('o_gst_kpi').innerText = `₹${(unitNetGst * qty).toFixed(2)}`;
+    document.getElementById('o_prof_kpi').innerText = `₹${(unitProfit * qty).toFixed(2)}`;
+    document.getElementById('o_tot_cost').innerText = `₹${(unitCost * qty).toFixed(2)}`;
+    document.getElementById('o_out_tax').innerText = `+₹${(distTax * qty).toFixed(2)}`;
+    document.getElementById('o_itc').innerText = `-₹${(unitITC * qty).toFixed(2)}`;
+    document.getElementById('o_net_gst').innerText = `₹${(unitNetGst * qty).toFixed(2)}`;
+    document.getElementById('o_profit').innerText = `₹${(unitProfit * qty).toFixed(2)}`;
+
+    const retRate = val('bill_ret_rate');
+    const mrp = val('sku_mrp');
+    const dM = retRate - distGross;
+    const rM = mrp - retRate;
+    document.getElementById('channel_table_body').innerHTML = `
+      <tr><td><strong>Zoodala Factory (Ex-GST)</strong></td><td class="num">₹${unitCost.toFixed(3)}</td><td class="num">₹${distBase.toFixed(3)}</td><td class="num pos">₹${unitProfit.toFixed(3)}</td><td class="num pos">₹${(unitProfit*boxCnt).toFixed(2)}</td><td class="num">${marginPct.toFixed(1)}%</td></tr>
+      <tr><td><strong>Distributor / Super Stockist</strong></td><td class="num">₹${distGross.toFixed(2)}</td><td class="num">₹${retRate.toFixed(2)}</td><td class="num">₹${dM.toFixed(2)}</td><td class="num">₹${(dM*boxCnt).toFixed(2)}</td><td class="num">${retRate>0?((dM/retRate)*100).toFixed(1):0}%</td></tr>
+      <tr><td><strong>Retailer / Kirana Shop</strong></td><td class="num">₹${retRate.toFixed(2)}</td><td class="num">₹${mrp.toFixed(2)}</td><td class="num">₹${rM.toFixed(2)}</td><td class="num">₹${(rM*boxCnt).toFixed(2)}</td><td class="num">${mrp>0?((rM/mrp)*100).toFixed(1):0}%</td></tr>
+    `;
+
+    const bDay = val('plan_boxes_day');
+    const days = val('plan_days');
+    const fixed = val('plan_fixed');
+    const mPkts = bDay * days * boxCnt;
+    const mTurn = mPkts * distBase;
+    const mNetProf = (mPkts * unitProfit) - fixed;
+    const mGst = mPkts * unitNetGst;
+    const mMaida = mPkts * cakeWtKg * maidaRatio * wf;
+    document.getElementById('batch_report').innerHTML = `
+      <div class="kpi-box"><div class="kpi-title">मासिक कुल बॉक्स</div><div class="kpi-val">${(bDay*days).toLocaleString()} Boxes</div></div>
+      <div class="kpi-box blue"><div class="kpi-title">मासिक टर्नओवर (Ex-GST)</div><div class="kpi-val">₹${mTurn.toLocaleString('en-IN',{maximumFractionDigits:0})}</div></div>
+      <div class="kpi-box green"><div class="kpi-title">फिक्स्ड खर्च के बाद शुद्ध मुनाफा</div><div class="kpi-val">₹${mNetProf.toLocaleString('en-IN',{maximumFractionDigits:0})}</div></div>
+      <div class="kpi-box orange"><div class="kpi-title">मासिक नेट GST देयता</div><div class="kpi-val">₹${mGst.toLocaleString('en-IN',{maximumFractionDigits:0})}</div></div>
+      <div class="kpi-box"><div class="kpi-title">मासिक मैदा आवश्यकता</div><div class="kpi-val">${(mMaida/1000).toFixed(2)} Ton</div></div>
+      <div class="kpi-box"><div class="kpi-title">Break-Even (खर्च निकालने हेतु)</div><div class="kpi-val">${unitProfit>0?Math.ceil(fixed/(unitProfit*boxCnt)):0} Boxes/Mo</div></div>
+    `;
+
+    renderInvoice();
+    updateAccountSummary();
+  }
+
+  function renderStock() {
+    let html = '';
+    inventory.forEach((it, idx) => {
+      const low = it.stock <= it.min;
+      html += `<tr><td><strong>${it.name}</strong></td><td>${it.unit}</td><td class="num"><strong>${it.stock.toFixed(2)}</strong></td><td class="num">${it.min}</td><td><span class="badge ${low?'badge-low':'badge-ok'}">${low?'⚠️ Low Stock':'✅ Healthy'}</span></td><td class="num"><input type="number" id="stk_in_${idx}" placeholder="0"></td><td><button class="btn btn-success" onclick="addStock(${idx})">+ Add</button></td></tr>`;
+    });
+    document.getElementById('stock_table_body').innerHTML = html;
+  }
+
+  function addStock(idx) {
+    const q = parseFloat(document.getElementById(`stk_in_${idx}`).value) || 0;
+    if (q > 0) { inventory[idx].stock += q; renderStock(); }
+  }
+
+  function consumeBatchStock() {
+    const boxes = val('deduct_boxes');
+    if (boxes <= 0) return;
+    const pkts = boxes * (val('pk_box_cnt') || 120);
+    const wastePct = Math.min(99, Math.max(0, val('mfg_waste')));
+    const wf = 1 / (1 - wastePct / 100);
+    const noodleKg = pkts * (val('sku_cake_wt') / 1000) * wf;
+    const needMaida = noodleKg * (recipe[0].qty / 100);
+    if (inventory[0].stock < needMaida) { alert('अपर्याप्त मैदा स्टॉक। पहले Purchase Entry करें।'); return; }
+    inventory[0].stock = inventory[0].stock - needMaida;
+    inventory[1].stock = Math.max(0, inventory[1].stock - noodleKg * (recipe[1].qty / 100));
+    inventory[2].stock = Math.max(0, inventory[2].stock - pkts * (val('pk_masala_wt') / 1000) * wf);
+    inventory[3].stock = Math.max(0, inventory[3].stock - (pkts / (val('pk_foil_cnt') || 2000)) * wf);
+    inventory[4].stock = Math.max(0, inventory[4].stock - (pkts / (val('pk_wrap_cnt') || 500)) * wf);
+    inventory[5].stock = Math.max(0, inventory[5].stock - boxes);
+    renderStock();
+    alert(`✅ ${boxes} बॉक्स के अनुसार गोदाम का स्टॉक अपडेट हो गया है!`);
+  }
+
+  function recordBatchToRegister() {
+    const today = new Date().toISOString().split('T')[0];
+    prodRegister.unshift({
+      date: today, desc: `₹${val('sku_mrp')} Pack (${val('sku_cake_wt')}g)`,
+      maida: latest.maidaKg || 100, pkts: latest.batchPkts || 0,
+      boxes: (latest.batchBoxes || 0).toFixed(2), profit: (latest.batchProfit || 0).toFixed(2)
+    });
+    renderRegisters(); updateAccountSummary();
+    alert('✅ बैच प्रोडक्शन रजिस्टर में दर्ज कर लिया गया है!');
+  }
+
+  function renderInvoice() {
+    document.getElementById('p_seller_name').innerText = document.getElementById('inv_seller_name').value;
+    document.getElementById('p_seller_addr').innerText = document.getElementById('inv_seller_addr').value;
+    document.getElementById('p_seller_gst').innerText = document.getElementById('inv_seller_gst').value;
+    document.getElementById('p_inv_no').innerText = document.getElementById('inv_no').value;
+    document.getElementById('p_inv_date').innerText = document.getElementById('inv_date').value;
+    document.getElementById('p_buyer_name').innerText = document.getElementById('inv_buyer_name').value;
+    document.getElementById('p_buyer_gst').innerText = document.getElementById('inv_buyer_gst').value;
+
+    const boxes = val('inv_boxes');
+    const boxCnt = latest.boxCnt || 120;
+    const rateBoxEx = (latest.distBase || 0) * boxCnt;
+    const taxable = rateBoxEx * boxes;
+    const gstPct = latest.outGst || 12;
+    const taxAmt = taxable * (gstPct / 100);
+    const grand = Math.round(taxable + taxAmt);
+
+    document.getElementById('p_pack_info').innerText = `${boxCnt} Pcs / Box`;
+    document.getElementById('p_item_desc').innerText = `Zoodala Noodles (₹${val('sku_mrp')} MRP)`;
+    document.getElementById('p_qty_box').innerText = boxes;
+    document.getElementById('p_rate_box').innerText = `₹${rateBoxEx.toFixed(2)}`;
+    document.getElementById('p_taxable').innerText = `₹${taxable.toFixed(2)}`;
+    document.getElementById('p_sub_total').innerText = `₹${taxable.toFixed(2)}`;
+
+    const tType = document.getElementById('inv_tax_type').value;
+    document.getElementById('row_cgst').classList.toggle('hidden', tType !== 'intra');
+    document.getElementById('row_igst').classList.toggle('hidden', tType === 'intra');
+    document.getElementById('p_cgst_sgst').innerText = `₹${taxAmt.toFixed(2)} (${gstPct}%)`;
+    document.getElementById('p_igst').innerText = `₹${taxAmt.toFixed(2)} (${gstPct}%)`;
+    document.getElementById('p_grand_total').innerText = `₹${grand.toLocaleString('en-IN')}.00`;
+  }
+
+  function saveSaleEntry() {
+    const boxes = val('inv_boxes');
+    const boxCnt = latest.boxCnt || 120;
+    const taxable = (latest.distBase || 0) * boxCnt * boxes;
+    const grand = Math.round(taxable * (1 + (latest.outGst || 12) / 100));
+    salesRegister.unshift({
+      date: document.getElementById('inv_date').value, invNo: document.getElementById('inv_no').value,
+      buyer: document.getElementById('inv_buyer_name').value, boxes: boxes,
+      taxable: taxable.toFixed(2), grand: grand.toFixed(2)
+    });
+    renderRegisters(); updateAccountSummary();
+    alert('✅ सेल्स बिल सेल्स रजिस्टर में सेव हो गया है!');
+  }
+
+  function renderRegisters() {
+    document.getElementById('prod_reg_body').innerHTML = prodRegister.map(r =>
+      `<tr><td>${r.date}</td><td>${r.desc}</td><td class="num">${r.maida} kg</td><td class="num">${r.pkts.toLocaleString()}</td><td class="num">${r.boxes}</td><td class="num pos">₹${r.profit}</td></tr>`
+    ).join('') || '<tr><td colspan="6" style="text-align:center;color:#64748b;">अभी कोई बैच दर्ज नहीं है</td></tr>';
+
+    document.getElementById('sales_reg_body').innerHTML = salesRegister.map(s =>
+      `<tr><td>${s.date}</td><td><strong>${s.invNo}</strong></td><td>${s.buyer}</td><td class="num">${s.boxes}</td><td class="num">₹${s.taxable}</td><td class="num pos">₹${s.grand}</td></tr>`
+    ).join('') || '<tr><td colspan="6" style="text-align:center;color:#64748b;">अभी कोई सेल्स बिल दर्ज नहीं है</td></tr>';
+  }
+
+  function updateAccountSummary() {
+    const totBoxes = prodRegister.reduce((a, b) => a + parseFloat(b.boxes || 0), 0);
+    const totProdProf = prodRegister.reduce((a, b) => a + parseFloat(b.profit || 0), 0);
+    const totSalesEx = salesRegister.reduce((a, b) => a + parseFloat(b.taxable || 0), 0);
+    const totSalesGr = salesRegister.reduce((a, b) => a + parseFloat(b.grand || 0), 0);
+    document.getElementById('acc_tot_prod').innerText = `${totBoxes.toFixed(2)} Boxes`;
+    document.getElementById('acc_tot_sales').innerText = `₹${totSalesEx.toFixed(2)}`;
+    document.getElementById('acc_tot_gross').innerText = `₹${totSalesGr.toFixed(2)}`;
+    document.getElementById('acc_tot_profit').innerText = `₹${totProdProf.toFixed(2)}`;
+  }
+
+  function saveAll() {
+    const inputs = {};
+    document.querySelectorAll('input, select').forEach(el => { if (el.id) inputs[el.id] = el.value; });
+    localStorage.setItem('zoodala_erp_v2', JSON.stringify({ rateGstMode, inputs, recipe, inventory, prodRegister, salesRegister, purchaseRegister, advancedProduction, advancedSales, ledgerEntries, auditLog }));
+    alert('✅ पूरा ERP डेटा सुरक्षित (Save) कर लिया गया है!');
+  }
+
+  function exportJSON() {
+    const data = localStorage.getItem('zoodala_erp_v2') || '{}';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+    a.download = 'Zoodala_ERP_Backup.json';
+    a.click();
+  }
+
+  function downloadHTMLApp() {
+    const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([htmlContent], { type: 'text/html;charset=utf-8' }));
+    a.download = 'Zoodala_ERP_v8.html';
+    a.click();
+  }
+
+  function resetAllData() {
+    if (confirm('क्या आप वाकई सभी रेट्स को डिफ़ॉल्ट पर रीसेट करना चाहते हैं?')) {
+      localStorage.removeItem('zoodala_erp_v2');
+      location.reload();
+    }
+  }
+
+
+  // Zoodala ERP v2.1 — integrated operational modules
+  let purchaseRegister = [], advancedProduction = [], advancedSales = [], ledgerEntries = [], auditLog = [];
+  const money = n => '₹' + (Number(n)||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const byId = id => document.getElementById(id);
+  function audit(action, details='') { auditLog.unshift({time:new Date().toLocaleString('en-IN'),action,details}); auditLog=auditLog.slice(0,200); }
+  function persistV2() { const old=JSON.parse(localStorage.getItem('zoodala_erp_v2')||'{}'); Object.assign(old,{rateGstMode,inputs:collectInputs(),recipe,inventory,prodRegister,salesRegister,purchaseRegister,advancedProduction,advancedSales,ledgerEntries,auditLog}); localStorage.setItem('zoodala_erp_v2',JSON.stringify(old)); }
+  function collectInputs(){const o={};document.querySelectorAll('input,select').forEach(e=>{if(e.id)o[e.id]=e.value});return o;}
+  function calcAdvancedCost(){const w=Math.min(99,Math.max(0,Number(byId('adv_waste').value)||0)),base=Math.max(0,Number(byId('adv_basecost').value)||0),factor=1/(1-w/100),total=base*factor;byId('adv_costresult').value=money(total);byId('adv_costnote').textContent=`Yield ${(100-w).toFixed(1)}% • Material factor ${factor.toFixed(5)} • अतिरिक्त वेस्टेज लागत ${money(total-base)}`;}
+  function initAdvanced(){const sel=byId('pur_item');if(sel)sel.innerHTML=inventory.map((x,i)=>`<option value="${i}">${x.name} (${x.unit})</option>`).join('');['pur_date','prd_date','sale_date','acc_date'].forEach(id=>{if(byId(id)&&!byId(id).value)byId(id).value=new Date().toISOString().slice(0,10)});renderAdvanced();calcAdvancedCost();}
+  function savePurchase(){const i=Number(byId('pur_item').value),q=Number(byId('pur_qty').value),r=Number(byId('pur_rate').value),g=Number(byId('pur_gst').value)||0;if(!byId('pur_supplier').value.trim()||!byId('pur_invoice').value.trim()||!(q>0)||r<0){alert('Supplier, Invoice, Quantity और Rate सही भरें।');return;}const taxable=q*r,tax=taxable*g/100,entry={date:byId('pur_date').value,supplier:byId('pur_supplier').value.trim(),invoice:byId('pur_invoice').value.trim(),item:inventory[i].name,itemIndex:i,qty:q,unit:inventory[i].unit,rate:r,gst:g,taxable,tax,total:taxable+tax};inventory[i].stock+=q;purchaseRegister.unshift(entry);audit('Purchase saved',`${entry.invoice} • ${entry.item} • ${q} ${entry.unit}`);persistV2();renderStock();renderAdvanced();byId('pur_qty').value='';alert('Purchase दर्ज हुआ और स्टॉक बढ़ाया गया।');}
+  function saveProduction(){const batch=byId('prd_batch').value.trim(),plan=Number(byId('prd_plan').value),good=Number(byId('prd_actual').value),reject=Number(byId('prd_reject').value)||0;if(!batch||plan<=0||good<0||reject<0||good+reject>plan){alert('Batch No. और quantities जाँचें। Good + Reject, Plan से अधिक नहीं हो सकता।');return;}if(advancedProduction.some(x=>x.batch===batch)){alert('यह Batch No. पहले से मौजूद है।');return;}advancedProduction.unshift({date:byId('prd_date').value,batch,sku:byId('prd_sku').value,plan,good,reject,yieldPct:plan?good/plan*100:0});audit('Production saved',batch);persistV2();renderAdvanced();alert('Production batch सेव हो गया।');}
+  function saveAdvancedSale(){const customer=byId('sale_customer').value.trim(),invoice=byId('sale_invoice').value.trim(),amount=Number(byId('sale_amount').value),paid=Number(byId('sale_paid').value)||0;if(!customer||!invoice||amount<=0||paid<0||paid>amount){alert('Customer, Invoice और payment amount जाँचें।');return;}if(advancedSales.some(x=>x.invoice===invoice)){alert('Duplicate invoice number.');return;}advancedSales.unshift({date:byId('sale_date').value,customer,invoice,amount,paid,outstanding:amount-paid});audit('Sales invoice saved',invoice);persistV2();renderAdvanced();alert('Sales invoice सेव हो गया।');}
+  function saveLedgerEntry(){const amount=Number(byId('acc_amount').value);if(amount<=0){alert('Amount शून्य से अधिक होना चाहिए।');return;}ledgerEntries.unshift({date:byId('acc_date').value,head:byId('acc_head').value,type:byId('acc_type').value,amount,note:byId('acc_note').value.trim()});audit('Ledger posted',`${byId('acc_head').value} ${money(amount)}`);persistV2();renderAdvanced();}
+  function renderAdvanced(){const rows=(arr,fn)=>arr.map(fn).join('');if(byId('purchase_rows'))byId('purchase_rows').innerHTML=rows(purchaseRegister,x=>`<tr><td>${x.date}</td><td>${esc(x.supplier)}</td><td>${esc(x.invoice)}</td><td>${esc(x.item)}</td><td>${x.qty} ${x.unit}</td><td>${money(x.taxable)}</td><td>${money(x.tax)}</td><td>${money(x.total)}</td></tr>`)||'<tr><td colspan="8">No purchases</td></tr>';if(byId('production_rows'))byId('production_rows').innerHTML=rows(advancedProduction,x=>`<tr><td>${x.date}</td><td>${esc(x.batch)}</td><td>${x.sku}</td><td>${x.plan}</td><td>${x.good}</td><td>${x.reject}</td><td>${x.yieldPct.toFixed(1)}%</td></tr>`)||'<tr><td colspan="7">No batches</td></tr>';if(byId('advanced_sales_rows'))byId('advanced_sales_rows').innerHTML=rows(advancedSales,x=>`<tr><td>${x.date}</td><td>${esc(x.invoice)}</td><td>${esc(x.customer)}</td><td>${money(x.amount)}</td><td>${money(x.paid)}</td><td>${money(x.outstanding)}</td></tr>`)||'<tr><td colspan="6">No sales</td></tr>';const debit=ledgerEntries.filter(x=>x.type==='debit').reduce((a,x)=>a+x.amount,0),credit=ledgerEntries.filter(x=>x.type==='credit').reduce((a,x)=>a+x.amount,0);if(byId('ledger_debit'))byId('ledger_debit').textContent=money(debit);if(byId('ledger_credit'))byId('ledger_credit').textContent=money(credit);if(byId('ledger_net'))byId('ledger_net').textContent=money(credit-debit);if(byId('ledger_rows'))byId('ledger_rows').innerHTML=rows(ledgerEntries,x=>`<tr><td>${x.date}</td><td>${esc(x.head)}</td><td>${x.type}</td><td>${money(x.amount)}</td><td>${esc(x.note)}</td></tr>`)||'<tr><td colspan="5">No entries</td></tr>';const itc=purchaseRegister.reduce((a,x)=>a+x.tax,0),out=salesRegister.reduce((a,x)=>a+(Number(x.grand)-Number(x.taxable)),0);if(byId('gst_input_total'))byId('gst_input_total').textContent=money(itc);if(byId('gst_output_total'))byId('gst_output_total').textContent=money(out);if(byId('gst_net_total'))byId('gst_net_total').textContent=money(out-itc);if(byId('gst_rows'))byId('gst_rows').innerHTML=`<tr><td>${money(itc)}</td><td>${money(out)}</td><td>${money(out-itc)}</td><td>Recorded entries only</td></tr>`;if(byId('audit_rows'))byId('audit_rows').innerHTML=rows(auditLog,x=>`<tr><td>${esc(x.time)}</td><td>${esc(x.action)}</td><td>${esc(x.details)}</td></tr>`)||'<tr><td colspan="3">No audit events</td></tr>';}
+  function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function exportFullBackup(){persistV2();const blob=new Blob([localStorage.getItem('zoodala_erp_v2')],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`Zoodala_ERP_v2_Backup_${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(a.href);audit('Backup exported');persistV2();}
+  function restoreBackup(){const f=byId('restore_file').files[0];if(!f){alert('पहले JSON backup चुनें।');return;}const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!d||typeof d!=='object'||!d.inputs)throw Error('Invalid backup');if(!confirm('मौजूदा ERP डेटा backup से replace होगा। जारी रखें?'))return;localStorage.setItem('zoodala_erp_v2',JSON.stringify(d));alert('Backup restore हो गया। ERP reload होगा।');location.reload();}catch(e){alert('Backup file सही नहीं है: '+e.message)}};reader.readAsText(f);}
+  function setLocalPin(){const a=byId('admin_pin').value,b=byId('admin_pin2').value;if(!/^\d{4,8}$/.test(a)||a!==b){alert('PIN 4–8 अंक का हो और दोनों समान हों।');return;}localStorage.setItem('zoodala_erp_pin',a);byId('security_status').textContent='Local PIN set. यह केवल इस browser profile में साधारण lock है; server-grade security नहीं।';audit('Local PIN updated');persistV2();}
+  function lockERP(){const pin=localStorage.getItem('zoodala_erp_pin');if(!pin){alert('पहले PIN सेट करें।');return;}const entered=prompt('ERP unlock PIN डालें');if(entered!==pin){document.body.innerHTML='<div style="margin:auto;padding:30px;text-align:center"><h2>🔒 Zoodala ERP Locked</h2><p>गलत PIN। पेज reload करके पुनः प्रयास करें।</p></div>';return;}alert('PIN verified.');}
+
+
+  // Zoodala ERP v2.1 — integrated stock, production, sales, receipts and accounting.
+  let stockMovements = [], paymentReceipts = [];
+  const SKU_META = [
+    {label:'₹5', cake:20, masala:4, box:120, fg:12},
+    {label:'₹10', cake:45, masala:7, box:60, fg:13},
+    {label:'₹20', cake:95, masala:12, box:30, fg:14}
+  ];
+  function postStock(index, qty, type, ref, note='') {
+    if (!Number.isFinite(qty) || qty === 0) throw new Error('Stock movement quantity cannot be zero');
+    if (!inventory[index]) throw new Error('Invalid stock item');
+    const before=Number(inventory[index].stock)||0, after=before+qty;
+    if (after < -0.000001) throw new Error(`अपर्याप्त स्टॉक: ${inventory[index].name}. उपलब्ध ${before.toFixed(3)}, आवश्यक ${Math.abs(qty).toFixed(3)}`);
+    inventory[index].stock=Math.max(0,after);
+    stockMovements.unshift({date:new Date().toISOString().slice(0,10),item:inventory[index].name,index,qty,type,ref,note,before,after});
+    stockMovements=stockMovements.slice(0,1500);
+  }
+  function safeAutoLedger(head,type,amount,note,date) {
+    if (!(amount>0)) return;
+    ledgerEntries.unshift({date:date||new Date().toISOString().slice(0,10),head,type,amount:Number(amount),note,auto:true});
+  }
+  function syncFlowKPIs(){
+    if(byId('flow_purchases'))byId('flow_purchases').textContent=purchaseRegister.length;
+    if(byId('flow_batches'))byId('flow_batches').textContent=advancedProduction.length;
+    if(byId('flow_sales'))byId('flow_sales').textContent=advancedSales.length+salesRegister.length;
+    if(byId('flow_fg'))byId('flow_fg').textContent=SKU_META.reduce((a,x)=>a+(Number(inventory[x.fg]?.stock)||0),0).toLocaleString('en-IN');
+  }
+  function initAdvanced(){
+    const sel=byId('pur_item'); if(sel)sel.innerHTML=inventory.slice(0,12).map((x,i)=>`<option value="${i}">${esc(x.name)} (${x.unit})</option>`).join('');
+    ['pur_date','prd_date','sale_date','acc_date'].forEach(id=>{if(byId(id)&&!byId(id).value)byId(id).value=new Date().toISOString().slice(0,10)});
+    renderAdvanced(); calcAdvancedCost(); syncFlowKPIs();
+  }
+  function savePurchase(){
+    const i=Number(byId('pur_item').value),q=Number(byId('pur_qty').value),r=Number(byId('pur_rate').value),g=Number(byId('pur_gst').value)||0;
+    const supplier=byId('pur_supplier').value.trim(),invoice=byId('pur_invoice').value.trim(),date=byId('pur_date').value;
+    if(!supplier||!invoice||!date||!inventory[i]||!(q>0)||r<0||g<0||g>28){alert('Supplier, Invoice, Date, Quantity, Rate और GST जाँचें।');return;}
+    if(purchaseRegister.some(x=>x.invoice.toLowerCase()===invoice.toLowerCase())){alert('Duplicate Purchase Invoice No.');return;}
+    const taxable=q*r,tax=taxable*g/100,total=taxable+tax;
+    try{postStock(i,q,'PURCHASE_IN',invoice,`Supplier: ${supplier}`);}catch(e){alert(e.message);return;}
+    const entry={date,supplier,invoice,item:inventory[i].name,itemIndex:i,qty:q,unit:inventory[i].unit,rate:r,gst:g,taxable,tax,total};
+    purchaseRegister.unshift(entry);safeAutoLedger('Inventory Purchase','debit',total,`${invoice} • ${supplier}`,date);audit('Purchase saved + stock posted',`${invoice} • ${entry.item} • ${q} ${entry.unit}`);
+    persistV2();renderStock();renderAdvanced();byId('pur_qty').value='';alert('Purchase सेव हुआ और संबंधित Raw Material Stock बढ़ गया।');
+  }
+  function productionRequirements(skuIndex,packets){
+    const sku=SKU_META[skuIndex]; if(!sku)throw new Error('SKU चयन गलत है');
+    const waste=Math.min(99,Math.max(0,Number(val('mfg_waste'))||0)), factor=1/(1-waste/100);
+    const noodleKg=packets*(sku.cake/1000)*factor;
+    const req=[];
+    // BOM proportions from the existing recipe; recipe percentages apply to noodle dough mass.
+    recipe.forEach((r,idx)=>{const invIndex=idx===0?0:idx===1?1:idx===2?6:idx===3?7:idx===4?8:idx===5?9:idx===6?10:11;req.push({index:invIndex,qty:noodleKg*(Number(r.qty)||0)/100});});
+    req.push({index:2,qty:packets*(sku.masala/1000)*factor});
+    // Existing packaging master records are measured in rolls/kg; convert packet counts using current pack yield settings.
+    req.push({index:3,qty:(packets/(Number(val('pk_foil_cnt'))||2000))*factor});
+    req.push({index:4,qty:(packets/(Number(val('pk_wrap_cnt'))||500))*factor});
+    req.push({index:5,qty:(packets/sku.box)*factor});
+    return req;
+  }
+  function saveProduction(){
+    const batch=byId('prd_batch').value.trim(),plan=Number(byId('prd_plan').value),good=Number(byId('prd_actual').value),reject=Number(byId('prd_reject').value)||0,skuIndex=Number(byId('prd_sku').selectedIndex),date=byId('prd_date').value;
+    const processed=good+reject;
+    if(!batch||!date||plan<=0||good<=0||reject<0||processed>plan){alert('Batch No., Date और quantities जाँचें। Good quantity शून्य से अधिक हो तथा Good + Reject, Plan से अधिक न हो।');return;}
+    if(advancedProduction.some(x=>x.batch.toLowerCase()===batch.toLowerCase())){alert('यह Batch No. पहले से मौजूद है।');return;}
+    let requirements;try{requirements=productionRequirements(skuIndex,processed);}catch(e){alert(e.message);return;}
+    const shortage=requirements.filter(x=>(Number(inventory[x.index]?.stock)||0)+1e-8<x.qty);
+    if(shortage.length){alert('Production रोक दिया गया। अपर्याप्त स्टॉक:\n'+shortage.map(x=>`${inventory[x.index].name}: उपलब्ध ${inventory[x.index].stock.toFixed(3)}, जरूरी ${x.qty.toFixed(3)} ${inventory[x.index].unit}`).join('\n'));return;}
+    try{requirements.forEach(x=>postStock(x.index,-x.qty,'PRODUCTION_ISSUE',batch,'BOM consumption'));postStock(SKU_META[skuIndex].fg,good,'FINISHED_GOODS_IN',batch,'Good production');}catch(e){alert(e.message);return;}
+    const entry={date,batch,sku:SKU_META[skuIndex].label,skuIndex,plan,processed,good,reject,yieldPct:processed?good/processed*100:0,requirements,costPerPacket:Number(latest.unitCost)||0};
+    advancedProduction.unshift(entry);safeAutoLedger('Production Conversion','debit',entry.costPerPacket*processed,`Batch ${batch}`,date);audit('Production posted: raw material consumed + finished goods added',`${batch} • ${good} good • ${reject} reject`);
+    persistV2();renderStock();renderAdvanced();renderRegisters();syncFlowKPIs();alert(`Production Batch ${batch} सेव हुआ। ${processed} packets के BOM अनुसार सामग्री घटाई गई और ${good} Finished Goods स्टॉक में जोड़े गए।`);
+  }
+  function saveAdvancedSale(){
+    const customer=byId('sale_customer').value.trim(),invoice=byId('sale_invoice').value.trim(),amount=Number(byId('sale_amount').value),paid=Number(byId('sale_paid').value)||0,qty=Number(byId('sale_qty').value),skuIndex=Number(byId('sale_sku').value),date=byId('sale_date').value;
+    if(!customer||!invoice||!date||amount<=0||!Number.isInteger(qty)||qty<=0||paid<0||paid>amount){alert('Customer, Invoice, SKU quantity, Date और payment amount जाँचें।');return;}
+    if(advancedSales.some(x=>x.invoice.toLowerCase()===invoice.toLowerCase())||salesRegister.some(x=>(x.invNo||'').toLowerCase()===invoice.toLowerCase())){alert('Duplicate invoice number.');return;}
+    const fg=SKU_META[skuIndex].fg;if(!inventory[fg]||inventory[fg].stock<qty){alert(`Finished Goods stock कम है। उपलब्ध: ${inventory[fg]?.stock||0} packets; जरूरी: ${qty}. पहले Production दर्ज करें।`);return;}
+    const gstRate=Number(val('out_gst_rate'))||0,taxable=amount/(1+gstRate/100),tax=amount-taxable;
+    try{postStock(fg,-qty,'SALES_OUT',invoice,`Customer: ${customer}`);}catch(e){alert(e.message);return;}
+    const entry={date,customer,invoice,sku:SKU_META[skuIndex].label,skuIndex,qty,amount,paid,outstanding:amount-paid,taxable,tax,gstRate};advancedSales.unshift(entry);
+    if(paid>0){paymentReceipts.unshift({date,invoice,customer,amount:paid,mode:'Initial receipt'});safeAutoLedger('Customer Receipt','credit',paid,`${invoice} • ${customer}`,date);}
+    safeAutoLedger('Sales','credit',taxable,`${invoice} • ${customer}`,date);safeAutoLedger('Output GST','credit',tax,invoice,date);
+    audit('Sales saved + finished goods deducted',`${invoice} • ${qty} ${entry.sku} • ${customer}`);persistV2();renderStock();renderAdvanced();syncFlowKPIs();
+    byId('sale_qty').value='1';byId('sale_amount').value='';byId('sale_paid').value='0';alert('Sales invoice सेव हुआ और Finished Goods से quantity घटा दी गई।');
+  }
+  function recordReceipt(){
+    const invoice=byId('receipt_invoice').value,amount=Number(byId('receipt_amount').value),mode=byId('receipt_mode').value;
+    const sale=advancedSales.find(x=>x.invoice===invoice);if(!sale||!(amount>0)){alert('Invoice चुनें और Receipt Amount भरें।');return;}
+    if(amount>sale.outstanding+0.005){alert(`Receipt outstanding से अधिक है। बाकी राशि ${money(sale.outstanding)}`);return;}
+    sale.paid+=amount;sale.outstanding=Math.max(0,sale.amount-sale.paid);paymentReceipts.unshift({date:new Date().toISOString().slice(0,10),invoice,customer:sale.customer,amount,mode});safeAutoLedger('Customer Receipt','credit',amount,`${invoice} • ${mode}`);audit('Customer receipt recorded',`${invoice} • ${money(amount)} • ${mode}`);persistV2();renderAdvanced();byId('receipt_amount').value='';alert('Payment receipt सेव हो गई। Outstanding अपडेट हो गया।');
+  }
+  function addStock(idx){const q=Number(byId(`stk_in_${idx}`)?.value)||0;if(!(q>0)){alert('Stock quantity शून्य से अधिक भरें।');return;}try{postStock(idx,q,'MANUAL_STOCK_IN','ADJUSTMENT','Manual stock addition');audit('Manual stock added',`${inventory[idx].name} • ${q} ${inventory[idx].unit}`);persistV2();renderStock();renderAdvanced();}catch(e){alert(e.message);}}
+  function consumeBatchStock(){alert('Integrated v2.1 में Raw Material Issue और Finished Goods Entry एक साथ करने के लिए Phase 3 • Production Control का उपयोग करें। पुराने अलग Deduct Stock विकल्प को double deduction से बचाने के लिए बंद किया गया है।');}
+  function recordBatchToRegister(){
+    const packets=Number(latest.batchPkts)||0;if(!(packets>0)){alert('पहले Batch Setting में valid batch calculate करें।');return;}
+    const batch=prompt('इस उत्पादन के लिए Batch Number डालें:',`BATCH-${new Date().toISOString().slice(0,10).replaceAll('-','')}-${String(advancedProduction.length+1).padStart(3,'0')}`);if(!batch)return;
+    const skuIndex=Number(byId('skuPreset').selectedIndex);byId('prd_batch').value=batch;byId('prd_sku').selectedIndex=skuIndex;byId('prd_plan').value=packets;byId('prd_actual').value=packets;byId('prd_reject').value=0;byId('prd_date').value=new Date().toISOString().slice(0,10);saveProduction();
+  }
+  function saveSaleEntry(){
+    const boxes=val('inv_boxes'),boxCnt=latest.boxCnt||120,qty=boxes*boxCnt,skuIndex=Number(byId('skuPreset').selectedIndex),fg=SKU_META[skuIndex]?.fg??12;
+    const taxable=(latest.distBase||0)*boxCnt*boxes,grand=Math.round(taxable*(1+(latest.outGst||12)/100));
+    if(!(boxes>0)){alert('Invoice boxes सही भरें।');return;}
+    if((inventory[fg]?.stock||0)<qty){alert(`Finished Goods stock कम है। उपलब्ध ${inventory[fg]?.stock||0} packets; invoice के लिए ${qty} packets चाहिए।`);return;}
+    const invNo=byId('inv_no').value;if(salesRegister.some(x=>x.invNo===invNo)||advancedSales.some(x=>x.invoice===invNo)){alert('Duplicate invoice number.');return;}
+    try{postStock(fg,-qty,'SALES_OUT',invNo,`Invoice buyer: ${byId('inv_buyer_name').value}`);}catch(e){alert(e.message);return;}
+    const date=byId('inv_date').value,buyer=byId('inv_buyer_name').value; salesRegister.unshift({date,invNo,buyer,boxes,taxable:taxable.toFixed(2),grand:grand.toFixed(2),qty,sku:SKU_META[skuIndex]?.label||'SKU'});
+    safeAutoLedger('Sales','credit',taxable,`${invNo} • ${buyer}`,date);safeAutoLedger('Output GST','credit',grand-taxable,invNo,date);audit('Legacy invoice saved + FG deducted',`${invNo} • ${qty} packets`);renderRegisters();updateAccountSummary();persistV2();renderStock();syncFlowKPIs();alert('Invoice सेव हुआ और Finished Goods stock घटा दिया गया।');
+  }
+  function renderAdvanced(){
+    const rows=(arr,fn)=>arr.map(fn).join('');
+    if(byId('purchase_rows'))byId('purchase_rows').innerHTML=rows(purchaseRegister,x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.supplier)}</td><td>${esc(x.invoice)}</td><td>${esc(x.item)}</td><td>${x.qty} ${x.unit}</td><td>${money(x.taxable)}</td><td>${money(x.tax)}</td><td>${money(x.total)}</td></tr>`)||'<tr><td colspan="8">No purchases</td></tr>';
+    if(byId('production_rows'))byId('production_rows').innerHTML=rows(advancedProduction,x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.batch)}</td><td>${esc(x.sku)}</td><td>${x.plan}</td><td>${x.good}</td><td>${x.reject}</td><td>${Number(x.yieldPct||0).toFixed(1)}%</td></tr>`)||'<tr><td colspan="7">No batches</td></tr>';
+    if(byId('advanced_sales_rows'))byId('advanced_sales_rows').innerHTML=rows(advancedSales,x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.invoice)}</td><td>${esc(x.customer)}</td><td>${esc(x.sku||'')}</td><td>${x.qty||0}</td><td>${money(x.amount)}</td><td>${money(x.paid)}</td><td>${money(x.outstanding)}</td></tr>`)||'<tr><td colspan="8">No sales</td></tr>';
+    const debit=ledgerEntries.filter(x=>x.type==='debit').reduce((a,x)=>a+(Number(x.amount)||0),0),credit=ledgerEntries.filter(x=>x.type==='credit').reduce((a,x)=>a+(Number(x.amount)||0),0);
+    if(byId('ledger_debit'))byId('ledger_debit').textContent=money(debit);if(byId('ledger_credit'))byId('ledger_credit').textContent=money(credit);if(byId('ledger_net'))byId('ledger_net').textContent=money(credit-debit);
+    if(byId('ledger_rows'))byId('ledger_rows').innerHTML=rows(ledgerEntries,x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.head)}</td><td>${esc(x.type)}</td><td>${money(x.amount)}</td><td>${esc(x.note)}</td></tr>`)||'<tr><td colspan="5">No entries</td></tr>';
+    const itc=purchaseRegister.reduce((a,x)=>a+(Number(x.tax)||0),0),out=advancedSales.reduce((a,x)=>a+(Number(x.tax)||0),0)+salesRegister.reduce((a,x)=>a+(Number(x.grand)-Number(x.taxable)),0);
+    if(byId('gst_input_total'))byId('gst_input_total').textContent=money(itc);if(byId('gst_output_total'))byId('gst_output_total').textContent=money(out);if(byId('gst_net_total'))byId('gst_net_total').textContent=money(out-itc);
+    if(byId('gst_rows'))byId('gst_rows').innerHTML=`<tr><td>${money(itc)}</td><td>${money(out)}</td><td>${money(out-itc)}</td><td>Recorded purchase + both sales registers; indicative only</td></tr>`;
+    if(byId('audit_rows'))byId('audit_rows').innerHTML=rows(auditLog,x=>`<tr><td>${esc(x.time)}</td><td>${esc(x.action)}</td><td>${esc(x.details)}</td></tr>`)||'<tr><td colspan="3">No audit events</td></tr>';
+    const rs=byId('receipt_invoice');if(rs){const pending=advancedSales.filter(x=>x.outstanding>0);rs.innerHTML=pending.map(x=>`<option value="${esc(x.invoice)}">${esc(x.invoice)} • ${esc(x.customer)} • Due ${money(x.outstanding)}</option>`).join('')||'<option value="">No outstanding invoices</option>';}
+    syncFlowKPIs();
+  }
+  function persistV2(){const old=JSON.parse(localStorage.getItem('zoodala_erp_v2')||'{}');Object.assign(old,{version:'2.2',rateGstMode,inputs:collectInputs(),recipe,inventory,prodRegister,salesRegister,purchaseRegister,advancedProduction,advancedSales,ledgerEntries,auditLog,stockMovements,paymentReceipts});localStorage.setItem('zoodala_erp_v2',JSON.stringify(old));}
+  function saveAll(){persistV2();alert('Zoodala ERP v2.2 का पूरा डेटा सेव हो गया।');}
+  function exportFullBackup(){persistV2();const blob=new Blob([localStorage.getItem('zoodala_erp_v2')],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`Zoodala_ERP_v2.2_Backup_${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);audit('Backup exported');persistV2();}
+  function restoreBackup(){const f=byId('restore_file').files[0];if(!f){alert('पहले JSON backup चुनें।');return;}const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!d||typeof d!=='object'||!d.inputs||!Array.isArray(d.inventory))throw Error('यह Zoodala ERP का valid JSON backup नहीं है');if(!confirm('मौजूदा ERP डेटा backup से replace होगा। जारी रखें?'))return;localStorage.setItem('zoodala_erp_v2',JSON.stringify(d));alert('Backup restore हो गया। ERP reload होगा।');location.reload();}catch(e){alert('Backup file सही नहीं है: '+e.message)}};reader.readAsText(f);}
+
+  // v2.2 Business Intelligence: descriptive analytics and rule-based planning (not autonomous purchasing).
+  const biMoney = n => '₹' + (Number(n)||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+  function renderBI(){
+    const monthEl=byId('bi_month'); if(!monthEl)return;
+    if(!monthEl.value)monthEl.value=new Date().toISOString().slice(0,7);
+    const month=monthEl.value, days=Math.max(1,Number(byId('bi_forecast_days')?.value)||14);
+    const inMonth=d=>(String(d||'').slice(0,7)===month);
+    const sales=[...(salesRegister||[]).map(x=>({date:x.date,sku:x.sku||'SKU',qty:Number(x.qty)||0,amount:Number(x.grand)||0,invoice:x.invNo})),...(advancedSales||[]).map(x=>({date:x.date,sku:x.sku||'SKU',qty:Number(x.qty)||0,amount:Number(x.amount)||0,invoice:x.invoice}))].filter(x=>inMonth(x.date));
+    const prod=(advancedProduction||[]).filter(x=>inMonth(x.date));
+    const outstanding=(advancedSales||[]).reduce((a,x)=>a+Math.max(0,Number(x.outstanding)||0),0);
+    byId('bi_sales').textContent=biMoney(sales.reduce((a,x)=>a+x.amount,0));
+    byId('bi_production').textContent=prod.reduce((a,x)=>a+(Number(x.good)||0),0).toLocaleString('en-IN');
+    byId('bi_outstanding').textContent=biMoney(outstanding);
+    const low=(inventory||[]).map((x,i)=>({...x,index:i,stock:Number(x.stock)||0,min:Number(x.min)||0})).filter(x=>x.min>0&&x.stock<=x.min);
+    byId('bi_low_count').textContent=String(low.length);
+    byId('bi_reorder_rows').innerHTML=low.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.stock.toFixed(2)} ${esc(x.unit)}</td><td>${x.min.toFixed(2)}</td><td><strong>${Math.max(0,x.min*2-x.stock).toFixed(2)} ${esc(x.unit)}</strong></td></tr>`).join('')||'<tr><td colspan="4">कोई item minimum stock से नीचे नहीं है।</td></tr>';
+    const skuNames=['₹5 Pack','₹10 Pack','₹20 Pack'];
+    const skuRows=skuNames.map((name,i)=>{const a=sales.filter(x=>x.sku===name||x.sku===name.replace(' Pack',''));return {name,qty:a.reduce((v,x)=>v+x.qty,0),amount:a.reduce((v,x)=>v+x.amount,0),count:a.length};});
+    byId('bi_sku_rows').innerHTML=skuRows.map(x=>`<tr><td>${x.name}</td><td>${x.qty.toLocaleString('en-IN')}</td><td>${biMoney(x.amount)}</td><td>${x.count}</td></tr>`).join('');
+    const recentStart=new Date();recentStart.setDate(recentStart.getDate()-29);const recentKey=recentStart.toISOString().slice(0,10);
+    const recentSales=[...(salesRegister||[]).map(x=>({date:x.date,sku:x.sku,qty:Number(x.qty)||0})),...(advancedSales||[]).map(x=>({date:x.date,sku:x.sku,qty:Number(x.qty)||0}))].filter(x=>String(x.date||'')>=recentKey);
+    const avgDaily=recentSales.reduce((a,x)=>a+x.qty,0)/30;
+    const forecast=avgDaily*days;
+    const fg=(inventory||[]).filter(x=>String(x.name||'').startsWith('Finished Goods'));
+    const fgTotal=fg.reduce((a,x)=>a+(Number(x.stock)||0),0);
+    const plan=Math.max(0,Math.ceil(forecast-fgTotal));
+    byId('bi_plan_suggestions').innerHTML=`पिछले 30 दिनों की दर्ज बिक्री: <strong>${recentSales.reduce((a,x)=>a+x.qty,0).toLocaleString('en-IN')} packets</strong><br>औसत दैनिक बिक्री: <strong>${avgDaily.toFixed(1)} packets/day</strong><br>${days} दिन की अनुमानित मांग: <strong>${Math.ceil(forecast).toLocaleString('en-IN')} packets</strong><br>वर्तमान Finished Goods: <strong>${fgTotal.toLocaleString('en-IN')} packets</strong><br>सुझाया गया संभावित उत्पादन: <strong>${plan.toLocaleString('en-IN')} packets</strong><br><span class="kpi-sub">यह सुझाव है; उत्पादन से पहले order pipeline, shelf life, capacity और raw material availability जाँचें।</span>`;
+    const alerts=[];
+    if(low.length)alerts.push(`⚠️ ${low.length} inventory item(s) reorder threshold पर या नीचे हैं।`);
+    if(outstanding>0)alerts.push(`💳 Customer outstanding ${biMoney(outstanding)} है; collection follow-up करें।`);
+    if(!purchaseRegister.length)alerts.push('ℹ️ Purchase records उपलब्ध नहीं हैं; purchase-based stock valuation/ITC सीमित रहेगा।');
+    if(!advancedProduction.length)alerts.push('ℹ️ Production batches दर्ज नहीं हैं; production yield trend उपलब्ध नहीं।');
+    if(!salesRegister.length&&!advancedSales.length)alerts.push('ℹ️ Sales records उपलब्ध नहीं हैं; demand forecast शून्य/अधूरा हो सकता है।');
+    const dupes=(salesRegister||[]).filter((x,i,a)=>a.findIndex(y=>y.invNo===x.invNo) !== i).length+(advancedSales||[]).filter((x,i,a)=>a.findIndex(y=>y.invoice===x.invoice)!==i).length;
+    if(dupes)alerts.push(`⛔ ${dupes} duplicate invoice record(s) मिले; records जाँचें।`);
+    byId('bi_alerts').innerHTML=alerts.map(x=>`<div class="ledger-row">${x}</div>`).join('')||'<div class="pos">कोई rule-based alert नहीं।</div>';
+  }
+  function exportBI(type){
+    let rows=[],name='report';
+    if(type==='reorder'){name='reorder';rows=[['Item','Unit','Available','Minimum','Suggested Reorder'],...(inventory||[]).filter(x=>(Number(x.min)||0)>0&&(Number(x.stock)||0)<=Number(x.min)).map(x=>[x.name,x.unit,x.stock,x.min,Math.max(0,Number(x.min)*2-Number(x.stock))])];}
+    else {name='sku_sales';const all=[...(salesRegister||[]).map(x=>({sku:x.sku||'SKU',qty:x.qty,amount:x.grand})),...(advancedSales||[]).map(x=>({sku:x.sku||'SKU',qty:x.qty,amount:x.amount}))];const names=[...new Set(all.map(x=>x.sku))];rows=[['SKU','Packets','Sales Amount'],...names.map(n=>{const a=all.filter(x=>x.sku===n);return[n,a.reduce((v,x)=>v+(Number(x.qty)||0),0),a.reduce((v,x)=>v+(Number(x.amount)||0),0)]})];}
+    const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download=`Zoodala_v2.2_${name}_${new Date().toISOString().slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  }
+
+  window.onload = () => {
+    document.getElementById('inv_date').valueAsDate = new Date();
+    const saved = localStorage.getItem('zoodala_erp_v2') || localStorage.getItem('zoodala_erp_v8') || localStorage.getItem('zoodala_erp_v7');
+    if (saved) {
+      try {
+        const d = JSON.parse(saved);
+        if (d.rateGstMode) rateGstMode = d.rateGstMode;
+        Object.keys(d.inputs || {}).forEach(id => { if (document.getElementById(id)) document.getElementById(id).value = d.inputs[id]; });
+        if (d.recipe) d.recipe.forEach((r, i) => { if (recipe[i]) recipe[i].qty = r.qty; });
+        if (d.inventory) inventory = d.inventory;
+        if (d.prodRegister) prodRegister = d.prodRegister;
+        if (d.salesRegister) salesRegister = d.salesRegister;
+        purchaseRegister=d.purchaseRegister||[]; advancedProduction=d.advancedProduction||[]; advancedSales=d.advancedSales||[]; ledgerEntries=d.ledgerEntries||[]; auditLog=d.auditLog||[]; stockMovements=d.stockMovements||[]; paymentReceipts=d.paymentReceipts||[];
+        const fgDefaults=[{name:'Finished Goods ₹5 Pack',unit:'packets',stock:0,min:500},{name:'Finished Goods ₹10 Pack',unit:'packets',stock:0,min:300},{name:'Finished Goods ₹20 Pack',unit:'packets',stock:0,min:150}]; fgDefaults.forEach((x,j)=>{if(!inventory.some(y=>y.name===x.name))inventory.push(x);});
+      } catch(e) {}
+    }
+    updateGstModeUI();
+    calculate();
+    renderStock();
+    renderRegisters();
+    initAdvanced();
+    renderBI();
+    document.querySelectorAll('input,select').forEach(el=>{if(el.id && !['restore_file','admin_pin','admin_pin2'].includes(el.id))el.addEventListener('change',()=>{persistV2();});});
+  };
+</script>
+</body>
+</html>

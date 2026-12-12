@@ -1,0 +1,11 @@
+{
+  "name": "Zoodala Foods ERP v2.2",
+  "short_name": "Zoodala ERP v2.2",
+  "description": "Integrated manufacturing, inventory, production, sales, GST and accounts ERP for Zoodala Foods",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f172a",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
