@@ -1,11 +1,19 @@
 {
-  "name": "Zoodala Foods ERP v2.2",
-  "short_name": "Zoodala ERP v2.2",
-  "description": "Integrated manufacturing, inventory, production, sales, GST and accounts ERP for Zoodala Foods",
+  "name": "Zoodala Foods — Enterprise ERP v3.1 Pro",
+  "short_name": "Zoodala ERP",
+  "description": "Zoodala Instant Noodles Manufacturing, BOM Costing, GST, Stock, Production, Sales & BI Suite",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#f1f5f9",
-  "theme_color": "#0f172a",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "theme_color": "#0b132b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

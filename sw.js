@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zoodala-erp-v2.2.4-bom-cost-gst-breakup';
+const CACHE_NAME = 'zoodala-erp-v3.1-pro';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)));
