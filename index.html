@@ -283,7 +283,7 @@
     <button class="nav-item" onclick="openSection('sec-advanced-accounts','Phase 5 • Accounts',this)"><span class="nav-icon">📚</span> Phase 5 • Accounts</button>
     <button class="nav-item" onclick="openSection('sec-advanced-gst','Phase 6 • GST Reports',this)"><span class="nav-icon">📊</span> Phase 6 • GST Reports</button>
     <button class="nav-item" onclick="openSection('sec-advanced-admin','Phase 7 • Cloud & Security',this)"><span class="nav-icon">🔐</span> Phase 7 • Backup & Security</button>
-    <div class="nav-group-label">Zoodala ERP v2.2 — Business Intelligence</div>
+    <div class="nav-group-label">Zoodala ERP v2.2.2 — Production Register Fix</div>
     <button class="nav-item" onclick="openSection('sec-bi','v2.2 • Business Intelligence & Automation',this);renderBI()"><span class="nav-icon">📈</span> Business Intelligence</button>
   </div>
 </aside>
@@ -294,7 +294,7 @@
       <button class="menu-toggle" onclick="toggleSidebar(true)">☰ मेनू</button>
       <div class="page-heading">
         <h1 id="currentSectionTitle">डैशबोर्ड (Overview)</h1>
-        <span>Zoodala Instant Noodles • Integrated Manufacturing ERP v2.2</span>
+        <span>Zoodala Instant Noodles • Integrated Manufacturing ERP v2.2.2</span>
       </div>
     </div>
     <div class="top-actions">
@@ -584,13 +584,32 @@
       <div class="grid-4"><div class="field"><label>Supplier</label><input id="pur_supplier" placeholder="Supplier name"></div><div class="field"><label>Invoice No.</label><input id="pur_invoice" placeholder="Purchase invoice"></div><div class="field"><label>Material</label><select id="pur_item"></select></div><div class="field"><label>Quantity</label><input id="pur_qty" type="number" min="0.001" step="0.001"></div><div class="field"><label>Rate (₹/unit, Ex-GST)</label><input id="pur_rate" type="number" min="0" step="0.01"></div><div class="field"><label>GST %</label><input id="pur_gst" type="number" min="0" max="28" value="5"></div><div class="field"><label>Date</label><input id="pur_date" type="date"></div></div><button class="btn btn-success" onclick="savePurchase()">Save Purchase & Add Stock</button><div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>Date</th><th>Supplier</th><th>Invoice</th><th>Material</th><th>Qty</th><th>Taxable</th><th>GST</th><th>Total</th></tr></thead><tbody id="purchase_rows"></tbody></table></div>
     </div></div></section>
     <section id="sec-advanced-prod" class="erp-section hidden"><div class="card"><div class="card-header"><h2>Phase 3 — Production Batch Control • Auto Material Issue & Finished Stock</h2></div><div class="card-body"><div class="grid-4"><div class="field"><label>Batch No.</label><input id="prd_batch" placeholder="BATCH-001"></div><div class="field"><label>SKU</label><select id="prd_sku"><option>₹5</option><option>₹10</option><option>₹20</option></select></div><div class="field"><label>Planned Packets</label><input id="prd_plan" type="number" min="1"></div><div class="field"><label>Actual Good Packets</label><input id="prd_actual" type="number" min="0"></div><div class="field"><label>Rejected Packets</label><input id="prd_reject" type="number" min="0" value="0"></div><div class="field"><label>Production Date</label><input id="prd_date" type="date"></div></div><button class="btn btn-success" onclick="saveProduction()">Save Production Batch</button><div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>Date</th><th>Batch</th><th>SKU</th><th>Plan</th><th>Good</th><th>Reject</th><th>Yield %</th></tr></thead><tbody id="production_rows"></tbody></table></div></div></div></section>
-    <section id="sec-advanced-sales" class="erp-section hidden"><div class="card"><div class="card-header"><h2>Phase 4 — Sales, Customer & Payment Receipts • Finished Stock Deduction</h2></div><div class="card-body"><div class="grid-4"><div class="field"><label>Customer</label><input id="sale_customer" placeholder="Customer / Distributor"></div><div class="field"><label>Invoice No.</label><input id="sale_invoice" placeholder="INV-001"></div><div class="field"><label>Finished SKU</label><select id="sale_sku"><option value="0">₹5 Pack</option><option value="1">₹10 Pack</option><option value="2">₹20 Pack</option></select></div><div class="field"><label>Quantity (Packets)</label><input id="sale_qty" type="number" min="1" step="1" value="1"></div><div class="field"><label>Invoice Amount ₹ (incl. GST)</label><input id="sale_amount" type="number" min="0" step="0.01"></div><div class="field"><label>Payment Received ₹</label><input id="sale_paid" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Date</label><input id="sale_date" type="date"></div></div><button class="btn btn-success" onclick="saveAdvancedSale()">Save Sales Invoice & Deduct Finished Stock</button><div class="grid-3" style="margin-top:14px"><div class="field"><label>Receipt against Invoice</label><select id="receipt_invoice"></select></div><div class="field"><label>Receipt Amount ₹</label><input id="receipt_amount" type="number" min="0.01" step="0.01"></div><div class="field"><label>Payment Mode</label><select id="receipt_mode"><option>Cash</option><option>Bank</option><option>UPI</option><option>Cheque</option></select></div></div><button class="btn btn-accent" style="margin-top:8px" onclick="recordReceipt()">Record Additional Receipt</button><div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>Date</th><th>Invoice</th><th>Customer</th><th>SKU</th><th>Qty</th><th>Invoice ₹</th><th>Received ₹</th><th>Outstanding ₹</th></tr></thead><tbody id="advanced_sales_rows"></tbody></table></div></div></div></section>
+    <section id="sec-advanced-sales" class="erp-section hidden"><div class="card"><div class="card-header"><h2>Phase 4 — Sales, Customer & Payment Receipts • Finished Stock Deduction</h2></div><div class="card-body">
+      <div class="grid-4">
+        <div class="field"><label>Customer</label><input id="sale_customer" placeholder="Customer / Distributor"></div>
+        <div class="field"><label>Invoice No.</label><input id="sale_invoice" placeholder="INV-001"></div>
+        <div class="field"><label>Finished SKU</label><select id="sale_sku" onchange="updateSaleBoxInfo();calculateAdvancedSaleAmount()"><option value="0">₹5 Pack (120 Pcs/Box)</option><option value="1">₹10 Pack (60 Pcs/Box)</option><option value="2">₹20 Pack (30 Pcs/Box)</option></select></div>
+        <div class="field"><label>Quantity (Boxes)</label><input id="sale_qty" type="number" min="1" step="1" value="1" oninput="calculateAdvancedSaleAmount()"></div>
+        <div class="field"><label>Packets per Box</label><input id="sale_box_count" type="number" readonly value="120"></div>
+        <div class="field"><label>Total Packets</label><input id="sale_total_packets" type="number" readonly value="120"></div>
+        <div class="field"><label>Selling Rate / Box (Ex. GST) ₹</label><input id="sale_rate_box" type="number" min="0" step="0.01" oninput="calculateAdvancedSaleAmount()"></div>
+        <div class="field"><label>GST Rate (%)</label><input id="sale_gst_rate" type="number" min="0" max="28" step="0.01" oninput="calculateAdvancedSaleAmount()"></div>
+        <div class="field"><label>Tax Type</label><select id="sale_tax_type" onchange="calculateAdvancedSaleAmount()"><option value="intra">Same State (CGST + SGST)</option><option value="inter">Other State (IGST)</option></select></div>
+        <div class="field"><label>Invoice Amount ₹ (incl. GST)</label><input id="sale_amount" type="number" readonly step="0.01"></div>
+        <div class="field"><label>Payment Received ₹</label><input id="sale_paid" type="number" min="0" step="0.01" value="0"></div>
+        <div class="field"><label>Date</label><input id="sale_date" type="date"></div>
+      </div>
+      <div class="card" style="margin:12px 0 14px;border:1px solid #cbd5e1"><div class="card-header"><h3>Invoice GST Breakup</h3><button class="btn btn-outline" onclick="printAdvancedSaleInvoice()">🖨️ Generate / Print Invoice</button></div><div class="card-body grid-4"><div class="field"><label>Taxable Value</label><strong id="sale_taxable_preview">₹0.00</strong></div><div class="field" id="sale_cgst_wrap"><label>CGST</label><strong id="sale_cgst_preview">₹0.00</strong></div><div class="field" id="sale_sgst_wrap"><label>SGST</label><strong id="sale_sgst_preview">₹0.00</strong></div><div class="field hidden" id="sale_igst_wrap"><label>IGST</label><strong id="sale_igst_preview">₹0.00</strong></div><div class="field"><label>Grand Total</label><strong id="sale_grand_preview">₹0.00</strong></div></div></div>
+      <button class="btn btn-success" onclick="saveAdvancedSale()">Save Sales Invoice & Deduct Finished Stock</button>
+      <div class="grid-3" style="margin-top:14px"><div class="field"><label>Receipt against Invoice</label><select id="receipt_invoice"></select></div><div class="field"><label>Receipt Amount ₹</label><input id="receipt_amount" type="number" min="0.01" step="0.01"></div><div class="field"><label>Payment Mode</label><select id="receipt_mode"><option>Cash</option><option>Bank</option><option>UPI</option><option>Cheque</option></select></div></div><button class="btn btn-accent" style="margin-top:8px" onclick="recordReceipt()">Record Additional Receipt</button>
+      <div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>Date</th><th>Invoice</th><th>Customer</th><th>SKU</th><th>Boxes</th><th>Packets</th><th>Invoice ₹</th><th>Received ₹</th><th>Outstanding ₹</th></tr></thead><tbody id="advanced_sales_rows"></tbody></table></div>
+    </div></div></section>
     <section id="sec-advanced-accounts" class="erp-section hidden"><div class="card"><div class="card-header"><h2>Phase 5 — Accounts & Ledger</h2></div><div class="card-body"><div class="grid-4"><div class="field"><label>Transaction Date</label><input id="acc_date" type="date"></div><div class="field"><label>Account Head</label><select id="acc_head"><option>Cash</option><option>Bank</option><option>Purchase</option><option>Sales</option><option>Expense</option><option>Capital</option><option>Other</option></select></div><div class="field"><label>Type</label><select id="acc_type"><option value="debit">Debit</option><option value="credit">Credit</option></select></div><div class="field"><label>Amount ₹</label><input id="acc_amount" type="number" min="0.01" step="0.01"></div><div class="field"><label>Party / Narration</label><input id="acc_note" placeholder="Party name / details"></div></div><button class="btn btn-success" onclick="saveLedgerEntry()">Post Ledger Entry</button><div class="grid-3" style="margin:14px 0"><div class="kpi-box"><div class="kpi-title">Total Debit</div><div class="kpi-val" id="ledger_debit">₹0</div></div><div class="kpi-box blue"><div class="kpi-title">Total Credit</div><div class="kpi-val" id="ledger_credit">₹0</div></div><div class="kpi-box green"><div class="kpi-title">Net (Credit − Debit)</div><div class="kpi-val" id="ledger_net">₹0</div></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Head</th><th>Type</th><th>Amount</th><th>Narration</th></tr></thead><tbody id="ledger_rows"></tbody></table></div><p class="kpi-sub">यह प्रारंभिक cashbook/ledger है; statutory double-entry accounting और audited balance sheet का विकल्प नहीं।</p></div></div></section>
     <section id="sec-advanced-gst" class="erp-section hidden"><div class="card"><div class="card-header"><h2>Phase 6 — GST Summary • Purchase + Sales Register</h2></div><div class="card-body"><div class="grid-3"><div class="kpi-box"><div class="kpi-title">Purchase ITC (Recorded Purchases)</div><div class="kpi-val" id="gst_input_total">₹0.00</div></div><div class="kpi-box blue"><div class="kpi-title">Sales Output GST (Legacy Sales)</div><div class="kpi-val" id="gst_output_total">₹0.00</div></div><div class="kpi-box green"><div class="kpi-title">Indicative Net GST</div><div class="kpi-val" id="gst_net_total">₹0.00</div></div></div><div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>Purchase GST</th><th>Output GST</th><th>Net Difference</th><th>Note</th></tr></thead><tbody id="gst_rows"></tbody></table></div><p class="kpi-sub">GST summary केवल दर्ज ERP entries पर आधारित है। सही HSN, place of supply, eligibility, credit notes और return reconciliation की जाँच CA से करें।</p></div></div></section>
     <section id="sec-advanced-admin" class="erp-section hidden"><div class="card"><div class="card-header"><h2>Phase 7 — Backup, Restore & Local Security • v2.1</h2></div><div class="card-body"><div class="grid-3"><div class="field"><label>Local App PIN (4–8 अंक)</label><input id="admin_pin" type="password" inputmode="numeric" maxlength="8" placeholder="Set PIN"></div><div class="field"><label>Confirm PIN</label><input id="admin_pin2" type="password" inputmode="numeric" maxlength="8" placeholder="Confirm PIN"></div><div class="field"><label>Restore JSON Backup</label><input id="restore_file" type="file" accept="application/json"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-success" onclick="setLocalPin()">Set / Update PIN</button><button class="btn btn-accent" onclick="restoreBackup()">Import & Restore</button><button class="btn btn-outline" onclick="exportFullBackup()">Download Full Backup</button><button class="btn btn-danger" onclick="lockERP()">Lock ERP</button></div><div id="security_status" class="kpi-sub" style="margin-top:12px">PIN protection is optional and applies only within this browser profile.</div><h3 style="margin-top:18px">Audit Log</h3><div class="table-wrap"><table><thead><tr><th>Time</th><th>Action</th><th>Details</th></tr></thead><tbody id="audit_rows"></tbody></table></div><p class="kpi-sub">महत्वपूर्ण सीमा: यह v2.0 अभी browser-local ERP है। Multi-device cloud sync, server authentication, role permissions और encrypted server backup के लिए अलग backend/database deployment आवश्यक है।</p></div></div></section>
 
     <section id="sec-bi" class="erp-section hidden">
-      <div class="card"><div class="card-header"><h2>📈 Business Intelligence & Automation — v2.2</h2><span class="badge badge-ok">Live analysis from saved ERP records</span></div><div class="card-body">
+      <div class="card"><div class="card-header"><h2>📈 Business Intelligence & Automation — v2.2.2</h2><span class="badge badge-ok">Live analysis from saved ERP records</span></div><div class="card-body">
         <div class="grid-3"><div class="field"><label>Analysis Month</label><input type="month" id="bi_month" onchange="renderBI()"></div><div class="field"><label>Demand Forecast Window</label><select id="bi_forecast_days" onchange="renderBI()"><option value="7">अगले 7 दिन</option><option value="14" selected>अगले 14 दिन</option><option value="30">अगले 30 दिन</option></select></div><div class="field"><label>Low Stock Alert</label><span class="kpi-sub">Inventory के Minimum Stock स्तर पर आधारित</span></div></div>
         <div class="grid-4" style="margin-top:12px"><div class="kpi-box"><div class="kpi-title">Selected Month Sales</div><div class="kpi-val" id="bi_sales">₹0</div></div><div class="kpi-box blue"><div class="kpi-title">Production (Good Packets)</div><div class="kpi-val" id="bi_production">0</div></div><div class="kpi-box green"><div class="kpi-title">Customer Outstanding</div><div class="kpi-val" id="bi_outstanding">₹0</div></div><div class="kpi-box orange"><div class="kpi-title">Low Stock Items</div><div class="kpi-val" id="bi_low_count">0</div></div></div>
         <div class="grid-2" style="margin-top:14px"><div class="card" style="margin:0"><div class="card-header"><h3>⚠️ Reorder Recommendations</h3><button class="btn btn-outline" onclick="exportBI('reorder')">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Item</th><th>Available</th><th>Minimum</th><th>Suggested Reorder</th></tr></thead><tbody id="bi_reorder_rows"></tbody></table></div></div>
@@ -1110,17 +1129,38 @@
   }
 
   function renderRegisters() {
-    document.getElementById('prod_reg_body').innerHTML = prodRegister.map(r =>
-      `<tr><td>${r.date}</td><td>${r.desc}</td><td class="num">${r.maida} kg</td><td class="num">${r.pkts.toLocaleString()}</td><td class="num">${r.boxes}</td><td class="num pos">₹${r.profit}</td></tr>`
-    ).join('') || '<tr><td colspan="6" style="text-align:center;color:#64748b;">अभी कोई बैच दर्ज नहीं है</td></tr>';
+    // Show both legacy batch-register rows and the integrated Phase 3 production batches.
+    // saveProduction() stores current batches in advancedProduction, not prodRegister.
+    const legacyRows = (prodRegister || []).map(r => {
+      const pkts = Number(r.pkts) || 0;
+      return `<tr><td>${esc(r.date || '')}</td><td>${esc(r.desc || '')}</td><td class="num">${Number(r.maida || 0).toLocaleString()} kg</td><td class="num">${pkts.toLocaleString()}</td><td class="num">${esc(r.boxes || '0')}</td><td class="num pos">₹${esc(r.profit || '0')}</td></tr>`;
+    });
+    const integratedRows = (advancedProduction || []).map(r => {
+      const sku = SKU_META[Number(r.skuIndex)] || {};
+      const maidaReq = (r.requirements || []).find(x => Number(x.index) === 0);
+      const maidaKg = Number(maidaReq && maidaReq.qty) || 0;
+      const goodPackets = Number(r.good) || 0;
+      const boxCount = Number(sku.box) || 1;
+      const boxes = goodPackets / boxCount;
+      const description = `${r.sku || sku.label || 'SKU'} • ${r.batch || ''}`;
+      return `<tr><td>${esc(r.date || '')}</td><td>${esc(description)}</td><td class="num">${maidaKg.toFixed(2)} kg</td><td class="num">${goodPackets.toLocaleString()}</td><td class="num">${boxes.toFixed(2)}</td><td class="num">—</td></tr>`;
+    });
+    const prodRows = [...integratedRows, ...legacyRows];
+    document.getElementById('prod_reg_body').innerHTML = prodRows.join('') ||
+      '<tr><td colspan="6" style="text-align:center;color:#64748b;">अभी कोई बैच दर्ज नहीं है</td></tr>';
 
     document.getElementById('sales_reg_body').innerHTML = salesRegister.map(s =>
-      `<tr><td>${s.date}</td><td><strong>${s.invNo}</strong></td><td>${s.buyer}</td><td class="num">${s.boxes}</td><td class="num">₹${s.taxable}</td><td class="num pos">₹${s.grand}</td></tr>`
+      `<tr><td>${esc(s.date || '')}</td><td><strong>${esc(s.invNo || '')}</strong></td><td>${esc(s.buyer || '')}</td><td class="num">${Number(s.boxes || 0)}</td><td class="num">₹${Number(s.taxable || 0).toFixed(2)}</td><td class="num pos">₹${Number(s.grand || 0).toFixed(2)}</td></tr>`
     ).join('') || '<tr><td colspan="6" style="text-align:center;color:#64748b;">अभी कोई सेल्स बिल दर्ज नहीं है</td></tr>';
   }
 
   function updateAccountSummary() {
-    const totBoxes = prodRegister.reduce((a, b) => a + parseFloat(b.boxes || 0), 0);
+    const legacyBoxes = (prodRegister || []).reduce((a, b) => a + (parseFloat(b.boxes || 0) || 0), 0);
+    const integratedBoxes = (advancedProduction || []).reduce((a, b) => {
+      const sku = SKU_META[Number(b.skuIndex)] || {};
+      return a + ((Number(b.good) || 0) / (Number(sku.box) || 1));
+    }, 0);
+    const totBoxes = legacyBoxes + integratedBoxes;
     const totProdProf = prodRegister.reduce((a, b) => a + parseFloat(b.profit || 0), 0);
     const totSalesEx = salesRegister.reduce((a, b) => a + parseFloat(b.taxable || 0), 0);
     const totSalesGr = salesRegister.reduce((a, b) => a + parseFloat(b.grand || 0), 0);
@@ -1169,7 +1209,7 @@
   function persistV2() { const old=JSON.parse(localStorage.getItem('zoodala_erp_v2')||'{}'); Object.assign(old,{rateGstMode,inputs:collectInputs(),recipe,inventory,prodRegister,salesRegister,purchaseRegister,advancedProduction,advancedSales,ledgerEntries,auditLog}); localStorage.setItem('zoodala_erp_v2',JSON.stringify(old)); }
   function collectInputs(){const o={};document.querySelectorAll('input,select').forEach(e=>{if(e.id)o[e.id]=e.value});return o;}
   function calcAdvancedCost(){const w=Math.min(99,Math.max(0,Number(byId('adv_waste').value)||0)),base=Math.max(0,Number(byId('adv_basecost').value)||0),factor=1/(1-w/100),total=base*factor;byId('adv_costresult').value=money(total);byId('adv_costnote').textContent=`Yield ${(100-w).toFixed(1)}% • Material factor ${factor.toFixed(5)} • अतिरिक्त वेस्टेज लागत ${money(total-base)}`;}
-  function initAdvanced(){const sel=byId('pur_item');if(sel)sel.innerHTML=inventory.map((x,i)=>`<option value="${i}">${x.name} (${x.unit})</option>`).join('');['pur_date','prd_date','sale_date','acc_date'].forEach(id=>{if(byId(id)&&!byId(id).value)byId(id).value=new Date().toISOString().slice(0,10)});renderAdvanced();calcAdvancedCost();}
+  function initAdvanced(){const sel=byId('pur_item');if(sel)sel.innerHTML=inventory.map((x,i)=>`<option value="${i}">${x.name} (${x.unit})</option>`).join('');['pur_date','prd_date','sale_date','acc_date'].forEach(id=>{if(byId(id)&&!byId(id).value)byId(id).value=new Date().toISOString().slice(0,10)});if(byId('sale_gst_rate')&&!byId('sale_gst_rate').value)byId('sale_gst_rate').value=String(val('out_gst_rate')||12);renderAdvanced();calcAdvancedCost();updateSaleBoxInfo();}
   function savePurchase(){const i=Number(byId('pur_item').value),q=Number(byId('pur_qty').value),r=Number(byId('pur_rate').value),g=Number(byId('pur_gst').value)||0;if(!byId('pur_supplier').value.trim()||!byId('pur_invoice').value.trim()||!(q>0)||r<0){alert('Supplier, Invoice, Quantity और Rate सही भरें।');return;}const taxable=q*r,tax=taxable*g/100,entry={date:byId('pur_date').value,supplier:byId('pur_supplier').value.trim(),invoice:byId('pur_invoice').value.trim(),item:inventory[i].name,itemIndex:i,qty:q,unit:inventory[i].unit,rate:r,gst:g,taxable,tax,total:taxable+tax};inventory[i].stock+=q;purchaseRegister.unshift(entry);audit('Purchase saved',`${entry.invoice} • ${entry.item} • ${q} ${entry.unit}`);persistV2();renderStock();renderAdvanced();byId('pur_qty').value='';alert('Purchase दर्ज हुआ और स्टॉक बढ़ाया गया।');}
   function saveProduction(){const batch=byId('prd_batch').value.trim(),plan=Number(byId('prd_plan').value),good=Number(byId('prd_actual').value),reject=Number(byId('prd_reject').value)||0;if(!batch||plan<=0||good<0||reject<0||good+reject>plan){alert('Batch No. और quantities जाँचें। Good + Reject, Plan से अधिक नहीं हो सकता।');return;}if(advancedProduction.some(x=>x.batch===batch)){alert('यह Batch No. पहले से मौजूद है।');return;}advancedProduction.unshift({date:byId('prd_date').value,batch,sku:byId('prd_sku').value,plan,good,reject,yieldPct:plan?good/plan*100:0});audit('Production saved',batch);persistV2();renderAdvanced();alert('Production batch सेव हो गया।');}
   function saveAdvancedSale(){const customer=byId('sale_customer').value.trim(),invoice=byId('sale_invoice').value.trim(),amount=Number(byId('sale_amount').value),paid=Number(byId('sale_paid').value)||0;if(!customer||!invoice||amount<=0||paid<0||paid>amount){alert('Customer, Invoice और payment amount जाँचें।');return;}if(advancedSales.some(x=>x.invoice===invoice)){alert('Duplicate invoice number.');return;}advancedSales.unshift({date:byId('sale_date').value,customer,invoice,amount,paid,outstanding:amount-paid});audit('Sales invoice saved',invoice);persistV2();renderAdvanced();alert('Sales invoice सेव हो गया।');}
@@ -1211,7 +1251,8 @@
   function initAdvanced(){
     const sel=byId('pur_item'); if(sel)sel.innerHTML=inventory.slice(0,12).map((x,i)=>`<option value="${i}">${esc(x.name)} (${x.unit})</option>`).join('');
     ['pur_date','prd_date','sale_date','acc_date'].forEach(id=>{if(byId(id)&&!byId(id).value)byId(id).value=new Date().toISOString().slice(0,10)});
-    renderAdvanced(); calcAdvancedCost(); syncFlowKPIs();
+    if(byId('sale_gst_rate')&&!byId('sale_gst_rate').value)byId('sale_gst_rate').value=String(val('out_gst_rate')||12);
+    renderAdvanced(); calcAdvancedCost(); syncFlowKPIs(); updateSaleBoxInfo();
   }
   function savePurchase(){
     const i=Number(byId('pur_item').value),q=Number(byId('pur_qty').value),r=Number(byId('pur_rate').value),g=Number(byId('pur_gst').value)||0;
@@ -1251,19 +1292,48 @@
     advancedProduction.unshift(entry);safeAutoLedger('Production Conversion','debit',entry.costPerPacket*processed,`Batch ${batch}`,date);audit('Production posted: raw material consumed + finished goods added',`${batch} • ${good} good • ${reject} reject`);
     persistV2();renderStock();renderAdvanced();renderRegisters();syncFlowKPIs();alert(`Production Batch ${batch} सेव हुआ। ${processed} packets के BOM अनुसार सामग्री घटाई गई और ${good} Finished Goods स्टॉक में जोड़े गए।`);
   }
-  function saveAdvancedSale(){
-    const customer=byId('sale_customer').value.trim(),invoice=byId('sale_invoice').value.trim(),amount=Number(byId('sale_amount').value),paid=Number(byId('sale_paid').value)||0,qty=Number(byId('sale_qty').value),skuIndex=Number(byId('sale_sku').value),date=byId('sale_date').value;
-    if(!customer||!invoice||!date||amount<=0||!Number.isInteger(qty)||qty<=0||paid<0||paid>amount){alert('Customer, Invoice, SKU quantity, Date और payment amount जाँचें।');return;}
-    if(advancedSales.some(x=>x.invoice.toLowerCase()===invoice.toLowerCase())||salesRegister.some(x=>(x.invNo||'').toLowerCase()===invoice.toLowerCase())){alert('Duplicate invoice number.');return;}
-    const fg=SKU_META[skuIndex].fg;if(!inventory[fg]||inventory[fg].stock<qty){alert(`Finished Goods stock कम है। उपलब्ध: ${inventory[fg]?.stock||0} packets; जरूरी: ${qty}. पहले Production दर्ज करें।`);return;}
-    const gstRate=Number(val('out_gst_rate'))||0,taxable=amount/(1+gstRate/100),tax=amount-taxable;
-    try{postStock(fg,-qty,'SALES_OUT',invoice,`Customer: ${customer}`);}catch(e){alert(e.message);return;}
-    const entry={date,customer,invoice,sku:SKU_META[skuIndex].label,skuIndex,qty,amount,paid,outstanding:amount-paid,taxable,tax,gstRate};advancedSales.unshift(entry);
-    if(paid>0){paymentReceipts.unshift({date,invoice,customer,amount:paid,mode:'Initial receipt'});safeAutoLedger('Customer Receipt','credit',paid,`${invoice} • ${customer}`,date);}
-    safeAutoLedger('Sales','credit',taxable,`${invoice} • ${customer}`,date);safeAutoLedger('Output GST','credit',tax,invoice,date);
-    audit('Sales saved + finished goods deducted',`${invoice} • ${qty} ${entry.sku} • ${customer}`);persistV2();renderStock();renderAdvanced();syncFlowKPIs();
-    byId('sale_qty').value='1';byId('sale_amount').value='';byId('sale_paid').value='0';alert('Sales invoice सेव हुआ और Finished Goods से quantity घटा दी गई।');
+  function updateSaleBoxInfo(){
+    const skuIndex=Number(byId('sale_sku').value),sku=SKU_META[skuIndex];
+    if(!sku)return;
+    byId('sale_box_count').value=sku.box;
+    const basePerPacket=Number(latest.distBase)||0;
+    // Prefill from the current costing engine; user can adjust the box rate for the selected SKU.
+    if(basePerPacket>0)byId('sale_rate_box').value=(basePerPacket*sku.box).toFixed(2);
+    calculateAdvancedSaleAmount();
   }
+  function calculateAdvancedSaleAmount(){
+    const sku=SKU_META[Number(byId('sale_sku').value)]||SKU_META[0];
+    const boxes=Math.max(0,Number(byId('sale_qty').value)||0),rate=Math.max(0,Number(byId('sale_rate_box').value)||0);
+    const gstRate=Math.max(0,Number(byId('sale_gst_rate').value)||0),taxable=boxes*rate,tax=taxable*gstRate/100,grand=taxable+tax;
+    byId('sale_box_count').value=sku.box;byId('sale_total_packets').value=boxes*sku.box;
+    byId('sale_amount').value=grand.toFixed(2);
+    byId('sale_taxable_preview').textContent=money(taxable);byId('sale_grand_preview').textContent=money(grand);
+    const intra=byId('sale_tax_type').value==='intra';
+    byId('sale_cgst_wrap').classList.toggle('hidden',!intra);byId('sale_sgst_wrap').classList.toggle('hidden',!intra);byId('sale_igst_wrap').classList.toggle('hidden',intra);
+    byId('sale_cgst_preview').textContent=money(intra?tax/2:0);byId('sale_sgst_preview').textContent=money(intra?tax/2:0);byId('sale_igst_preview').textContent=money(intra?0:tax);
+    return {sku,boxes,packets:boxes*sku.box,rate,gstRate,taxable,tax,grand,intra,cgst:intra?tax/2:0,sgst:intra?tax/2:0,igst:intra?0:tax};
+  }
+  function printAdvancedSaleInvoice(){
+    const x=calculateAdvancedSaleAmount(),customer=byId('sale_customer').value.trim()||'Customer',invoice=byId('sale_invoice').value.trim()||'Draft',date=byId('sale_date').value||new Date().toISOString().slice(0,10);
+    if(!(x.boxes>0)||!(x.rate>0)){alert('पहले Boxes और Selling Rate / Box भरें।');return;}
+    const taxRows=x.intra?`<tr><td>CGST (${(x.gstRate/2).toFixed(2)}%)</td><td>${money(x.cgst)}</td></tr><tr><td>SGST (${(x.gstRate/2).toFixed(2)}%)</td><td>${money(x.sgst)}</td></tr>`:`<tr><td>IGST (${x.gstRate.toFixed(2)}%)</td><td>${money(x.igst)}</td></tr>`;
+    const w=window.open('','_blank');if(!w){alert('Invoice print के लिए browser pop-up allow करें।');return;}
+    w.document.write(`<!doctype html><html><head><title>Tax Invoice ${esc(invoice)}</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:15px Arial;padding:24px;color:#172033}h2{text-align:center}table{width:100%;border-collapse:collapse;margin-top:18px}td,th{border:1px solid #999;padding:10px;text-align:left}.right{text-align:right}.total{font-weight:bold}</style></head><body><h2>ZOODALA — TAX INVOICE</h2><p><b>Invoice:</b> ${esc(invoice)} &nbsp; <b>Date:</b> ${esc(date)}</p><p><b>Customer:</b> ${esc(customer)}</p><table><tr><th>SKU</th><th>Boxes</th><th>Packets / Box</th><th>Total Packets</th><th>Rate / Box</th><th>Taxable</th></tr><tr><td>${esc(x.sku.label)} Pack</td><td>${x.boxes}</td><td>${x.sku.box}</td><td>${x.packets}</td><td>${money(x.rate)}</td><td>${money(x.taxable)}</td></tr></table><table><tr><td>Taxable Value</td><td class="right">${money(x.taxable)}</td></tr>${taxRows}<tr class="total"><td>Grand Total (Incl. GST)</td><td class="right">${money(x.grand)}</td></tr></table><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();
+  }
+  function saveAdvancedSale(){
+    const customer=byId('sale_customer').value.trim(),invoice=byId('sale_invoice').value.trim(),paid=Number(byId('sale_paid').value)||0,date=byId('sale_date').value,x=calculateAdvancedSaleAmount();
+    if(!customer||!invoice||!date||!(x.boxes>0)||!Number.isInteger(x.boxes)||!(x.rate>0)||x.grand<=0||paid<0||paid>x.grand){alert('Customer, Invoice, पूर्ण Boxes, Selling Rate, Date और Payment Amount जाँचें।');return;}
+    if(advancedSales.some(y=>y.invoice.toLowerCase()===invoice.toLowerCase())||salesRegister.some(y=>(y.invNo||'').toLowerCase()===invoice.toLowerCase())){alert('Duplicate invoice number.');return;}
+    const fg=x.sku.fg;if(!inventory[fg]||inventory[fg].stock<x.packets){alert(`Finished Goods stock कम है। उपलब्ध: ${inventory[fg]?.stock||0} packets; जरूरी: ${x.packets} packets (${x.boxes} boxes). पहले Production दर्ज करें।`);return;}
+    try{postStock(fg,-x.packets,'SALES_OUT',invoice,`Customer: ${customer}; ${x.boxes} boxes`);}catch(e){alert(e.message);return;}
+    const entry={date,customer,invoice,sku:x.sku.label,skuIndex:Number(byId('sale_sku').value),boxes:x.boxes,boxCount:x.sku.box,qty:x.packets,amount:x.grand,paid,outstanding:x.grand-paid,taxable:x.taxable,tax:x.tax,gstRate:x.gstRate,taxType:x.intra?'intra':'inter',cgst:x.cgst,sgst:x.sgst,igst:x.igst,rateBox:x.rate};
+    advancedSales.unshift(entry);
+    if(paid>0){paymentReceipts.unshift({date,invoice,customer,amount:paid,mode:'Initial receipt'});safeAutoLedger('Customer Receipt','credit',paid,`${invoice} • ${customer}`,date);}
+    safeAutoLedger('Sales','credit',x.taxable,`${invoice} • ${customer}`,date);if(x.tax>0)safeAutoLedger(x.intra?'Output CGST + SGST':'Output IGST','credit',x.tax,invoice,date);
+    audit('Sales invoice saved + finished stock deducted',`${invoice} • ${x.boxes} boxes / ${x.packets} packets • ${customer}`);persistV2();renderStock();renderAdvanced();syncFlowKPIs();
+    byId('sale_qty').value='1';byId('sale_paid').value='0';calculateAdvancedSaleAmount();alert(`Sales invoice सेव हुआ। ${x.boxes} Boxes (${x.packets} packets) Finished Goods stock से घटाए गए। GST breakup invoice में अलग दिखेगा।`);
+  }
+
   function recordReceipt(){
     const invoice=byId('receipt_invoice').value,amount=Number(byId('receipt_amount').value),mode=byId('receipt_mode').value;
     const sale=advancedSales.find(x=>x.invoice===invoice);if(!sale||!(amount>0)){alert('Invoice चुनें और Receipt Amount भरें।');return;}
@@ -1291,7 +1361,7 @@
     const rows=(arr,fn)=>arr.map(fn).join('');
     if(byId('purchase_rows'))byId('purchase_rows').innerHTML=rows(purchaseRegister,x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.supplier)}</td><td>${esc(x.invoice)}</td><td>${esc(x.item)}</td><td>${x.qty} ${x.unit}</td><td>${money(x.taxable)}</td><td>${money(x.tax)}</td><td>${money(x.total)}</td></tr>`)||'<tr><td colspan="8">No purchases</td></tr>';
     if(byId('production_rows'))byId('production_rows').innerHTML=rows(advancedProduction,x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.batch)}</td><td>${esc(x.sku)}</td><td>${x.plan}</td><td>${x.good}</td><td>${x.reject}</td><td>${Number(x.yieldPct||0).toFixed(1)}%</td></tr>`)||'<tr><td colspan="7">No batches</td></tr>';
-    if(byId('advanced_sales_rows'))byId('advanced_sales_rows').innerHTML=rows(advancedSales,x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.invoice)}</td><td>${esc(x.customer)}</td><td>${esc(x.sku||'')}</td><td>${x.qty||0}</td><td>${money(x.amount)}</td><td>${money(x.paid)}</td><td>${money(x.outstanding)}</td></tr>`)||'<tr><td colspan="8">No sales</td></tr>';
+    if(byId('advanced_sales_rows'))byId('advanced_sales_rows').innerHTML=rows(advancedSales,x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.invoice)}</td><td>${esc(x.customer)}</td><td>${esc(x.sku||'')}</td><td>${x.boxes??'—'}</td><td>${x.qty||0}</td><td>${money(x.amount)}</td><td>${money(x.paid)}</td><td>${money(x.outstanding)}</td></tr>`)||'<tr><td colspan="9">No sales</td></tr>';
     const debit=ledgerEntries.filter(x=>x.type==='debit').reduce((a,x)=>a+(Number(x.amount)||0),0),credit=ledgerEntries.filter(x=>x.type==='credit').reduce((a,x)=>a+(Number(x.amount)||0),0);
     if(byId('ledger_debit'))byId('ledger_debit').textContent=money(debit);if(byId('ledger_credit'))byId('ledger_credit').textContent=money(credit);if(byId('ledger_net'))byId('ledger_net').textContent=money(credit-debit);
     if(byId('ledger_rows'))byId('ledger_rows').innerHTML=rows(ledgerEntries,x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.head)}</td><td>${esc(x.type)}</td><td>${money(x.amount)}</td><td>${esc(x.note)}</td></tr>`)||'<tr><td colspan="5">No entries</td></tr>';
@@ -1303,8 +1373,8 @@
     syncFlowKPIs();
   }
   function persistV2(){const old=JSON.parse(localStorage.getItem('zoodala_erp_v2')||'{}');Object.assign(old,{version:'2.2',rateGstMode,inputs:collectInputs(),recipe,inventory,prodRegister,salesRegister,purchaseRegister,advancedProduction,advancedSales,ledgerEntries,auditLog,stockMovements,paymentReceipts});localStorage.setItem('zoodala_erp_v2',JSON.stringify(old));}
-  function saveAll(){persistV2();alert('Zoodala ERP v2.2 का पूरा डेटा सेव हो गया।');}
-  function exportFullBackup(){persistV2();const blob=new Blob([localStorage.getItem('zoodala_erp_v2')],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`Zoodala_ERP_v2.2_Backup_${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);audit('Backup exported');persistV2();}
+  function saveAll(){persistV2();alert('Zoodala ERP v2.2.2 का पूरा डेटा सेव हो गया।');}
+  function exportFullBackup(){persistV2();const blob=new Blob([localStorage.getItem('zoodala_erp_v2')],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`Zoodala_ERP_v2.2.2_Backup_${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);audit('Backup exported');persistV2();}
   function restoreBackup(){const f=byId('restore_file').files[0];if(!f){alert('पहले JSON backup चुनें।');return;}const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!d||typeof d!=='object'||!d.inputs||!Array.isArray(d.inventory))throw Error('यह Zoodala ERP का valid JSON backup नहीं है');if(!confirm('मौजूदा ERP डेटा backup से replace होगा। जारी रखें?'))return;localStorage.setItem('zoodala_erp_v2',JSON.stringify(d));alert('Backup restore हो गया। ERP reload होगा।');location.reload();}catch(e){alert('Backup file सही नहीं है: '+e.message)}};reader.readAsText(f);}
 
   // v2.2 Business Intelligence: descriptive analytics and rule-based planning (not autonomous purchasing).
@@ -1348,7 +1418,7 @@
     let rows=[],name='report';
     if(type==='reorder'){name='reorder';rows=[['Item','Unit','Available','Minimum','Suggested Reorder'],...(inventory||[]).filter(x=>(Number(x.min)||0)>0&&(Number(x.stock)||0)<=Number(x.min)).map(x=>[x.name,x.unit,x.stock,x.min,Math.max(0,Number(x.min)*2-Number(x.stock))])];}
     else {name='sku_sales';const all=[...(salesRegister||[]).map(x=>({sku:x.sku||'SKU',qty:x.qty,amount:x.grand})),...(advancedSales||[]).map(x=>({sku:x.sku||'SKU',qty:x.qty,amount:x.amount}))];const names=[...new Set(all.map(x=>x.sku))];rows=[['SKU','Packets','Sales Amount'],...names.map(n=>{const a=all.filter(x=>x.sku===n);return[n,a.reduce((v,x)=>v+(Number(x.qty)||0),0),a.reduce((v,x)=>v+(Number(x.amount)||0),0)]})];}
-    const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download=`Zoodala_v2.2_${name}_${new Date().toISOString().slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download=`Zoodala_v2.2.2_${name}_${new Date().toISOString().slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   }
 
   window.onload = () => {
