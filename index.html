@@ -284,7 +284,7 @@
     <button class="nav-item" onclick="openSection('sec-advanced-accounts','Phase 5 • Accounts',this)"><span class="nav-icon">📚</span> Phase 5 • Accounts</button>
     <button class="nav-item" onclick="openSection('sec-advanced-gst','Phase 6 • GST Reports',this)"><span class="nav-icon">📊</span> Phase 6 • GST Reports</button>
     <button class="nav-item" onclick="openSection('sec-advanced-admin','Phase 7 • Cloud & Security',this)"><span class="nav-icon">🔐</span> Phase 7 • Backup & Security</button>
-    <div class="nav-group-label">Zoodala ERP v2.2.3 — Production Register Fix</div>
+    <div class="nav-group-label">Zoodala ERP v2.2.4 — Production Register Fix</div>
     <button class="nav-item" onclick="openSection('sec-bi','v2.2 • Business Intelligence & Automation',this);renderBI()"><span class="nav-icon">📈</span> Business Intelligence</button>
   </div>
 </aside>
@@ -295,7 +295,7 @@
       <button class="menu-toggle" onclick="toggleSidebar(true)">☰ मेनू</button>
       <div class="page-heading">
         <h1 id="currentSectionTitle">डैशबोर्ड (Overview)</h1>
-        <span>Zoodala Instant Noodles • Integrated Manufacturing ERP v2.2.3</span>
+        <span>Zoodala Instant Noodles • Integrated Manufacturing ERP v2.2.4</span>
       </div>
     </div>
     <div class="top-actions">
@@ -440,11 +440,11 @@
         <div class="card-body">
           <p style="margin:0 0 12px;color:#64748b;line-height:1.5;">
             यहाँ प्रत्येक SKU की नूडल रेसिपी में इस्तेमाल होने वाली कच्ची सामग्री का अनुपात देखें और बदलें।
-            बदलाव Costing और Production BOM Calculation में लागू होंगे।
+            बदलाव Costing और Production BOM Calculation में लागू होंगे। Base Amount = मात्रा × Base ₹/kg; GST Amount = उसी मात्रा पर GST; कुल राशि = Base Amount + GST Amount। GST Amount पात्रता और वैध खरीद बिल के अधीन Input Tax Credit हो सकता है।
           </p>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>सामग्री</th><th>GST</th><th>मात्रा (kg)</th><th class="num">Base ₹/kg</th><th class="num">बैच ITC</th></tr></thead>
+              <thead><tr><th>सामग्री</th><th>GST</th><th>मात्रा (kg)</th><th class="num">Base ₹/kg</th><th class="num">Base Amount (₹)</th><th class="num">GST Amount (₹)</th><th class="num">कुल राशि (₹)</th></tr></thead>
               <tbody id="bom_table_body"></tbody>
             </table>
           </div>
@@ -801,9 +801,10 @@
       const hintEl = document.getElementById('hint_' + item.id);
       if (hintEl) hintEl.innerText = rateGstMode === 'with' ? `Base: ₹${rInfo.base.toFixed(2)} + GST ₹${rInfo.tax.toFixed(2)}` : `With GST: ₹${rInfo.gross.toFixed(2)} (+₹${rInfo.tax.toFixed(2)} tax)`;
       const lBase = rInfo.base * item.qty;
-      const lITC = rInfo.tax * item.qty;
-      batchQty += item.qty; batchBaseCost += lBase; batchITC += lITC;
-      bomHtml += `<tr><td>${item.name}</td><td>${item.gst}%</td><td><input type="number" step="0.01" value="${item.qty}" onchange="recipe[${idx}].qty=parseFloat(this.value)||0; calculate();"></td><td class="num">₹${rInfo.base.toFixed(2)}</td><td class="num">₹${lITC.toFixed(2)}</td></tr>`;
+      const lGST = rInfo.tax * item.qty;
+      const lGross = lBase + lGST;
+      batchQty += item.qty; batchBaseCost += lBase; batchITC += lGST;
+      bomHtml += `<tr><td>${item.name}</td><td>${item.gst}%</td><td><input type="number" min="0" step="0.01" value="${item.qty}" onchange="recipe[${idx}].qty=Math.max(0,parseFloat(this.value)||0); calculate();"></td><td class="num">₹${rInfo.base.toFixed(2)}</td><td class="num">₹${lBase.toFixed(2)}</td><td class="num">₹${lGST.toFixed(2)}</td><td class="num">₹${lGross.toFixed(2)}</td></tr>`;
     });
     document.getElementById('bom_table_body').innerHTML = bomHtml;
     document.getElementById('bom_total_badge').innerText = `${batchQty.toFixed(2)} kg`;
@@ -1395,7 +1396,7 @@
     syncFlowKPIs();
   }
   function persistV2(){const old=JSON.parse(localStorage.getItem('zoodala_erp_v2')||'{}');Object.assign(old,{version:'2.2',rateGstMode,inputs:collectInputs(),recipe,inventory,prodRegister,salesRegister,purchaseRegister,advancedProduction,advancedSales,ledgerEntries,auditLog,stockMovements,paymentReceipts});localStorage.setItem('zoodala_erp_v2',JSON.stringify(old));}
-  function saveAll(){persistV2();alert('Zoodala ERP v2.2.3 का पूरा डेटा सेव हो गया।');}
+  function saveAll(){persistV2();alert('Zoodala ERP v2.2.4 का पूरा डेटा सेव हो गया।');}
   function exportFullBackup(){persistV2();const blob=new Blob([localStorage.getItem('zoodala_erp_v2')],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`Zoodala_ERP_v2.2.2_Backup_${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);audit('Backup exported');persistV2();}
   function restoreBackup(){const f=byId('restore_file').files[0];if(!f){alert('पहले JSON backup चुनें।');return;}const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!d||typeof d!=='object'||!d.inputs||!Array.isArray(d.inventory))throw Error('यह Zoodala ERP का valid JSON backup नहीं है');if(!confirm('मौजूदा ERP डेटा backup से replace होगा। जारी रखें?'))return;localStorage.setItem('zoodala_erp_v2',JSON.stringify(d));alert('Backup restore हो गया। ERP reload होगा।');location.reload();}catch(e){alert('Backup file सही नहीं है: '+e.message)}};reader.readAsText(f);}
 
